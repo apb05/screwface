@@ -155,6 +155,21 @@ separate photograph of the same tracksuit at the market — same subject, same l
 much cleaner than the frame grabs they replaced. The ones they replaced are in
 `_replaced-stills/`.
 
+## Image update — December 2026
+
+Following the client's notes (more women, different faces, and only the SFP symbol under the
+"Screw Face Product" script):
+
+- **On-model shots** are now `on-<colour>-front/back/left/right.jpg` — one model per product,
+  five women and three men, generated from the real flat-lay photos so the colour, prints and
+  placement match the garments. Cards show the front and turn to the back on hover; the product
+  page shows the four angles as a 2×2 grid. The older `m-*` and `r-*` files are no longer used.
+- **Campaign shots** `camp-rack`, `camp-flatlay`, `camp-black-detail` and `camp-black-cap` were
+  regenerated with the real SFP symbol (no extra marks under the script). The cap shot now has a
+  female model.
+- **Less crowded:** the lookbook runs eight looks instead of twelve, and the home lookbook rail
+  drops the two carpet flat-lay crops.
+
 ## Two notes on the design
 
 - The renders sit on near-white while the page is a warm off-white, so the cards read as
@@ -170,9 +185,6 @@ much cleaner than the frame grabs they replaced. The ones they replaced are in
 
 ## Still needed
 
-- **A front shot of the sky blue hoodie** and **a back shot of the forest green** — still
-  missing from all three sets. Sky blue is shown from the back everywhere; forest green
-  from the front. Everything else has front, back and three-quarter.
 - **Flat-lays on a white sweep.** The current ones were shot on carpet and a wood floor,
   which is why the site runs on the renders instead. Reshoot them on white and they can
   go straight back into the product gallery.
@@ -181,3 +193,9 @@ much cleaner than the frame grabs they replaced. The ones they replaced are in
 - The bag is front-end only; `Checkout` is a dead link. Wire it to your commerce backend.
 - The list sign-up fakes its success state — no endpoint attached.
 - The menu and bag drawer don't trap focus; worth adding before launch.
+
+### Lifestyle photos — second pass
+Every lifestyle photo except the forest green ones was replaced with a location shot generated from the real garment photos, each with a different model and setting:
+- Home "Made to represent": `ed-red` (gallery), `ed-espresso` (autumn park), `ed-blue` (record store).
+- Home lookbook rail: `w26-grey` (lakeside boardwalk), `w26-espresso` (market street), `w26-black` (rooftop at blue hour), `w26-bone` (café terrace), `w26-blue` (beach).
+- Lookbook: `look-red` (harbour, replaces `camp-purple-back`: no plum colourway exists), `look-grey` (mountain lookout), `look-lilac` (cherry blossoms), `look-bone` (glasshouse).

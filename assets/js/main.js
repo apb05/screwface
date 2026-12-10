@@ -392,12 +392,11 @@
       set('[data-p-cat]', p.cat.toUpperCase());
       const gal = $('[data-p-gallery]');
       if (gal) {
-        /* every shot on white: three on-model views, then both flat renders.
-           Four half-width and the last one wide, so the grid closes evenly. */
-        const shots = [...(p.model || [p.a, p.b]),
-                       ...(p.render || [])].filter((v, i, arr) => v && arr.indexOf(v) === i);
+        /* the same model from four angles: front, back, left, right — a 2×2 grid */
+        const shots = (p.model || [p.a, p.b]).filter((v, i, arr) => v && arr.indexOf(v) === i);
+        const views = ['front', 'back', 'left side', 'right side'];
         gal.innerHTML = shots.map((s, i) =>
-          `<figure${i === shots.length - 1 ? ' class="wide"' : ''}><img src="${IMG(s)}" alt="${p.name} in ${p.colour} — view ${i + 1}" loading="${i ? 'lazy' : 'eager'}"></figure>`
+          `<figure><img src="${IMG(s)}" alt="${p.name} in ${p.colour} — ${views[i] || 'view ' + (i + 1)}" loading="${i ? 'lazy' : 'eager'}"></figure>`
         ).join('');
       }
       const heroEl = $('[data-p-hero]');
