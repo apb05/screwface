@@ -225,12 +225,18 @@
       const p = PRODUCTS.find(x => x.id === b.dataset.add);
       if (p) Cart.add(p, quickSize(p));
     }));
-    // re-run reveal for freshly injected nodes
-    if (REDUCED) { $$('[data-reveal]', el).forEach(n => n.classList.add('in')); return; }
+    revealIn(el);
+  }
+
+  /* fade in nodes added after the page-wide reveal setup (section 5) has run —
+     anything injected with data-reveal stays invisible without this */
+  function revealIn(root) {
+    const nodes = $$('[data-reveal]', root);
+    if (REDUCED || !('IntersectionObserver' in window)) { nodes.forEach(n => n.classList.add('in')); return; }
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     }), { threshold: 0.1, rootMargin: '0px 0px -8% 0px' });
-    $$('[data-reveal]', el).forEach(n => io.observe(n));
+    nodes.forEach(n => io.observe(n));
   }
 
   /* ---------- 9. CART ---------- */
@@ -449,6 +455,7 @@
              <figcaption class="label label--inv" style="position:absolute;left:var(--pad);bottom:22px;text-shadow:0 1px 14px rgba(0,0,0,.6)">${esc(p.wide_photo_caption)}</figcaption>
            </figure>`;
         heroEl.hidden = false;
+        revealIn(heroEl);
       }
 
       const addBtn = $('[data-p-add]');
