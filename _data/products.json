@@ -1,202 +1,189 @@
 [
   {
-    "id": "sfp-grey",
     "name": "Today For Me Hoodie",
-    "category": "hoodies",
     "colour": "Heather Grey",
-    "swatches": [
-      "#cbc8c8"
-    ],
     "price": 40,
-    "flag": "New",
+    "category": "hoodies",
     "photos": [
       "assets/img/on-grey-front.jpg",
       "assets/img/on-grey-back.jpg",
       "assets/img/on-grey-left.jpg",
       "assets/img/on-grey-right.jpg"
     ],
-    "print": "today for me tomorrow for you",
     "note": "Signature script across the chest, \"today for me tomorrow for you\" written across the back.",
-    "sizes": [],
-    "sold_out_sizes": [],
+    "print": "today for me tomorrow for you",
+    "flag": "New",
+    "swatches": [
+      "#cbc8c8"
+    ],
     "sold_out": false,
     "hidden": false,
-    "wide_photo": "",
-    "wide_photo_caption": ""
+    "id": "sfp-grey"
   },
   {
-    "id": "sfp-blue",
     "name": "Today For Me Hoodie",
-    "category": "hoodies",
     "colour": "Sky Blue",
-    "swatches": [
-      "#93a8b8"
-    ],
     "price": 40,
-    "flag": "New",
+    "category": "hoodies",
     "photos": [
       "assets/img/on-blue-front.jpg",
       "assets/img/on-blue-back.jpg",
       "assets/img/on-blue-left.jpg",
       "assets/img/on-blue-right.jpg"
     ],
-    "print": "today for me tomorrow for you",
     "note": "\"today for me tomorrow for you\" across the back, signature script on the chest.",
-    "sizes": [],
-    "sold_out_sizes": [],
+    "print": "today for me tomorrow for you",
+    "flag": "New",
+    "swatches": [
+      "#93a8b8"
+    ],
     "sold_out": false,
     "hidden": false,
-    "wide_photo": "",
-    "wide_photo_caption": ""
+    "id": "sfp-blue"
   },
   {
-    "id": "sfp-bone",
     "name": "Today For Me Hoodie",
-    "category": "hoodies",
     "colour": "Bone",
-    "swatches": [
-      "#ddd6c9"
-    ],
     "price": 40,
-    "flag": "",
+    "category": "hoodies",
     "photos": [
       "assets/img/on-bone-front.jpg",
       "assets/img/on-bone-back.jpg",
       "assets/img/on-bone-left.jpg",
       "assets/img/on-bone-right.jpg"
     ],
-    "print": "today for me tomorrow for you",
     "note": "Signature script across the chest, \"today for me tomorrow for you\" written across the back.",
-    "sizes": [],
-    "sold_out_sizes": [],
+    "print": "today for me tomorrow for you",
+    "swatches": [
+      "#ddd6c9"
+    ],
     "sold_out": false,
     "hidden": false,
-    "wide_photo": "",
-    "wide_photo_caption": ""
+    "id": "sfp-bone"
   },
   {
-    "id": "sfp-green",
     "name": "Signature Script Hoodie",
-    "category": "hoodies",
     "colour": "Forest Green",
-    "swatches": [
-      "#2f4f4a"
-    ],
     "price": 40,
-    "flag": "",
+    "category": "hoodies",
     "photos": [
       "assets/img/on-green-front.jpg",
       "assets/img/on-green-back.jpg",
       "assets/img/on-green-left.jpg",
       "assets/img/on-green-right.jpg"
     ],
-    "print": "screw face product",
     "note": "Signature script and monogram across the chest. Kangaroo pocket, ribbed cuffs and hem.",
-    "sizes": [],
-    "sold_out_sizes": [],
+    "print": "screw face product",
+    "swatches": [
+      "#2f4f4a"
+    ],
     "sold_out": false,
     "hidden": false,
-    "wide_photo": "",
-    "wide_photo_caption": ""
+    "id": "sfp-green"
   },
   {
-    "id": "sfp-black",
     "name": "Product Of My Environment Hoodie",
-    "category": "hoodies",
     "colour": "Black",
-    "swatches": [
-      "#26262a"
-    ],
     "price": 40,
-    "flag": "",
+    "category": "hoodies",
     "photos": [
       "assets/img/on-black-front.jpg",
       "assets/img/on-black-back.jpg",
       "assets/img/on-black-left.jpg",
       "assets/img/on-black-right.jpg"
     ],
-    "print": "product of my environment",
     "note": "Signature script on the chest, \"product of my environment\" written across the back.",
-    "sizes": [],
-    "sold_out_sizes": [],
+    "print": "product of my environment",
+    "swatches": [
+      "#26262a"
+    ],
     "sold_out": false,
     "hidden": false,
-    "wide_photo": "",
-    "wide_photo_caption": ""
+    "id": "sfp-black"
   },
   {
-    "id": "sfp-red",
     "name": "Product Of My Environment Hoodie",
-    "category": "hoodies",
     "colour": "Red",
-    "swatches": [
-      "#96222f"
-    ],
     "price": 40,
-    "flag": "",
+    "category": "hoodies",
     "photos": [
       "assets/img/on-red-front.jpg",
       "assets/img/on-red-back.jpg",
       "assets/img/on-red-left.jpg",
       "assets/img/on-red-right.jpg"
     ],
-    "print": "product of my environment",
     "note": "Signature script on the chest, \"product of my environment\" written across the back.",
-    "sizes": [],
-    "sold_out_sizes": [],
+    "print": "product of my environment",
+    "swatches": [
+      "#96222f"
+    ],
     "sold_out": false,
     "hidden": false,
-    "wide_photo": "",
-    "wide_photo_caption": ""
+    "id": "sfp-red"
   },
   {
-    "id": "sfp-espresso",
     "name": "No Evil Tracksuit",
-    "category": "tracksuits",
     "colour": "Espresso",
-    "swatches": [
-      "#6b625f"
-    ],
     "price": 70,
-    "flag": "Set",
+    "category": "tracksuits",
     "photos": [
       "assets/img/on-espresso-front.jpg",
       "assets/img/on-espresso-back.jpg",
       "assets/img/on-espresso-left.jpg",
       "assets/img/on-espresso-right.jpg"
     ],
-    "print": "no evil",
     "note": "Hood and pant in a matching colourway. No Evil graphic on the chest, monogram on the sleeve and thigh.",
-    "sizes": [],
-    "sold_out_sizes": [],
+    "print": "no evil",
+    "flag": "Set",
+    "swatches": [
+      "#6b625f"
+    ],
     "sold_out": false,
     "hidden": false,
-    "wide_photo": "",
-    "wide_photo_caption": ""
+    "id": "sfp-espresso"
   },
   {
-    "id": "sfp-lilac",
     "name": "No Evil Tracksuit",
-    "category": "tracksuits",
     "colour": "Lilac",
-    "swatches": [
-      "#b3b7d8"
-    ],
     "price": 70,
-    "flag": "Set",
+    "category": "tracksuits",
     "photos": [
       "assets/img/on-lilac-front.jpg",
       "assets/img/on-lilac-back.jpg",
       "assets/img/on-lilac-left.jpg",
       "assets/img/on-lilac-right.jpg"
     ],
-    "print": "no evil",
     "note": "Hood and pant in a matching colourway. No Evil graphic on the chest, monogram on the sleeve and thigh.",
-    "sizes": [],
-    "sold_out_sizes": [],
+    "print": "no evil",
+    "flag": "Set",
+    "swatches": [
+      "#b3b7d8"
+    ],
     "sold_out": false,
     "hidden": false,
-    "wide_photo": "",
-    "wide_photo_caption": ""
+    "id": "sfp-lilac"
+  },
+  {
+    "name": "Product Of My Environment Hoodie",
+    "colour": "Navy",
+    "price": 40,
+    "category": "hoodies",
+    "photos": [
+      "assets/img/poe-navy-front.jpg",
+      "assets/img/poe-navy-back.jpg",
+      "assets/img/poe-navy-left.jpg",
+      "assets/img/poe-navy-right.jpg"
+    ],
+    "note": "Signature script on the chest, \"product of my environment\" written across the back. Now in deep navy.",
+    "print": "product of my environment",
+    "flag": "New",
+    "swatches": [
+      "#1F2A44"
+    ],
+    "sold_out": false,
+    "hidden": false,
+    "wide_photo": "assets/img/poe-navy-wide.jpg",
+    "wide_photo_caption": "Product Of My Environment, in navy.",
+    "id": "sfp-navy"
   }
 ]
