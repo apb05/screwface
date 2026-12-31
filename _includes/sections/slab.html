@@ -1,0 +1,6 @@
+{% assign s = include.s %}<section class="wrap"{% if s.anchor.size > 0 %} id="{{ s.anchor | escape }}"{% endif %}>
+  <div class="slab" data-reveal>
+    <p class="serif">{% include fmt.html text=s.heading %}</p>
+    {% if s.label.size > 0 %}<p class="label" style="margin-top:clamp(22px,3vw,34px)">{% include fmt.html text=s.label %}</p>{% endif %}
+  </div>
+</section>

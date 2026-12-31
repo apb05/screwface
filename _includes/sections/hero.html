@@ -1,0 +1,27 @@
+{% assign s = include.s %}<section class="hero"{% if s.anchor.size > 0 %} id="{{ s.anchor | escape }}"{% endif %}>
+  <div class="hero__media">
+    {% if s.video.size > 0 %}{% include video.html s=s preload="auto" %}{% else %}<img src="{{ s.image | escape }}" alt="">{% endif %}
+  </div>
+  <div class="hero__scrim"></div>
+  <div class="hero__inner">
+    <div class="hero__eyebrow">
+      <span class="label label--inv">{{ s.eyebrow_left | escape }}</span>
+      <span class="label label--inv">{{ s.eyebrow_right | escape }}</span>
+    </div>
+    <h1 class="display h-xl hero__title">
+      {% assign lines = s.heading | strip | newline_to_br | split: "<br />" %}{% for line in lines %}{% assign bare = line | strip %}{% assign a = bare | slice: 0, 1 %}{% assign z = bare | slice: -1, 1 %}<span class="line">{% if a == "*" and z == "*" %}<span class="thin">{{ bare | remove: "*" | escape }}</span>{% else %}<span>{% include fmt.html text=line accent="thin" %}</span>{% endif %}</span>
+      {% endfor %}
+    </h1>
+    <div class="hero__bottom">
+      <div style="max-width:52ch">
+        {% if s.text.size > 0 %}<p class="lead" style="color:var(--paper);margin-bottom:20px">{% include fmt.html text=s.text %}</p>{% endif %}
+        {% if s.tagline.size > 0 %}<p class="label label--inv">{% include fmt.html text=s.tagline %}</p>{% endif %}
+      </div>
+      <div class="btn-row">
+        {% include btn.html b=s.button class="btn btn--inv" cursor="Enter" %}
+        {% include btn.html b=s.link class="link-u label--inv" cursor="Read" plain=true %}
+        {% if s.scroll_label.size > 0 %}<span class="scroll-cue label label--inv u-hide-sm"><i></i> {{ s.scroll_label | escape }}</span>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>

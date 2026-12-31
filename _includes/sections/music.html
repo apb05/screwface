@@ -1,0 +1,29 @@
+{% assign s = include.s %}{% assign yt = "" %}{% if s.youtube.size > 0 %}{% assign yt = s.youtube | strip | replace: "youtu.be/", "youtube.com/watch?v=" | replace: "/shorts/", "/watch?v=" | replace: "/embed/", "/watch?v=" | replace: "/live/", "/watch?v=" | replace: "&v=", "?v=" | split: "?v=" | last | split: "&" | first | split: "?" | first | split: "#" | first %}{% endif %}<section class="section dark"{% if s.anchor.size > 0 %} id="{{ s.anchor | escape }}"{% endif %}{% if s.flush %} style="padding-top:0"{% endif %}>
+  <div class="wrap">
+  <div class="section-head">
+    <h2 class="display h-l">{% include fmt.html text=s.heading accent="thin" %}</h2>
+    {% if s.label.size > 0 %}<p class="label label--inv">{% include fmt.html text=s.label %}</p>{% endif %}
+  </div>
+    <figure class="player" data-reveal>
+      <div class="player__box">
+        {% if yt != "" %}<iframe src="https://www.youtube-nocookie.com/embed/{{ yt | escape }}" title="{{ s.title | remove: "*" | escape }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>{% else %}<video controls playsinline preload="none"{% if s.image.size > 0 %} poster="{{ s.image | escape }}"{% endif %}>
+          {% if s.video_small.size > 0 %}<source src="{{ s.video | escape }}" type="video/mp4" media="(min-width:1000px)">
+          <source src="{{ s.video_small | escape }}" type="video/mp4">{% else %}<source src="{{ s.video | escape }}" type="video/mp4">{% endif %}
+          Your browser can't play this video.
+        </video>{% endif %}
+      </div>
+      <figcaption class="player__cap">
+        <span class="title">{% include fmt.html text=s.title %}</span>
+        <span class="label label--inv num">{{ s.note | escape }}</span>
+      </figcaption>
+    </figure>
+    <div class="grid12" style="margin-top:clamp(36px,5vw,72px)">
+      <div class="intro__text" data-reveal>
+        {% include paras.html text=s.text class="lead" last_gap="" %}
+      </div>
+      {% if s.closing.size > 0 %}<div class="intro__side" data-reveal style="--d:.12s">
+        <p class="creed__line" style="text-align:left;margin-top:0">{% include fmt.html text=s.closing %}</p>
+      </div>{% endif %}
+    </div>
+  </div>
+</section>

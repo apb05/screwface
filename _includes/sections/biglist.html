@@ -1,0 +1,17 @@
+{% assign s = include.s %}<section class="section dark"{% if s.anchor.size > 0 %} id="{{ s.anchor | escape }}"{% endif %}{% if s.flush %} style="padding-top:0"{% endif %}>
+  <div class="wrap">
+  <div class="section-head">
+    <h2 class="display h-l">{% include fmt.html text=s.heading accent="thin" %}</h2>
+    {% if s.label.size > 0 %}<p class="label label--inv">{% include fmt.html text=s.label %}</p>{% endif %}
+  </div>
+    <ul class="origins" data-reveal>
+      {% for item in s.items %}<li><i>{{ forloop.index | prepend: "0" | slice: -2, 2 }}</i>{{ item | escape }}</li>
+      {% endfor %}
+    </ul>
+    {% if s.text.size > 0 %}<p class="lead" style="margin-top:clamp(30px,4vw,52px)">{% include fmt.html text=s.text %}</p>{% endif %}
+    {% if s.button.label.size > 0 or s.link.label.size > 0 %}<div class="btn-row" style="margin-top:clamp(26px,3.5vw,42px)">
+      {% include btn.html b=s.button class="btn btn--inv" %}
+      {% include btn.html b=s.link class="link-u label--inv" plain=true %}
+    </div>{% endif %}
+  </div>
+</section>

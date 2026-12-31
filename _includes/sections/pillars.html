@@ -1,0 +1,14 @@
+{% assign s = include.s %}<section class="section--tight wrap"{% if s.anchor.size > 0 %} id="{{ s.anchor | escape }}"{% endif %}{% if s.flush %} style="padding-top:0"{% endif %}>
+  {% if s.heading.size > 0 %}  <div class="section-head">
+    <h2 class="display h-l">{% include fmt.html text=s.heading accent="thin" %}</h2>
+    {% if s.label.size > 0 %}<p class="label">{% include fmt.html text=s.label %}</p>{% endif %}
+  </div>{% endif %}
+  <div class="pillars{% if s.columns == "3" %} pillars--3{% endif %}">
+    {% for item in s.items %}<div class="pillar" data-reveal{% unless forloop.first %} style="--d:{{ forloop.index0 | times: 0.08 }}s"{% endunless %}>
+      <span class="pillar__n">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>
+      <h3>{% include fmt.html text=item.title %}</h3>
+      <p>{% include fmt.html text=item.text %}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>

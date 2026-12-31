@@ -1,0 +1,6 @@
+{% assign s = include.s %}<section class="section--tight wrap"{% if s.anchor.size > 0 %} id="{{ s.anchor | escape }}"{% endif %}>
+  <div class="section-head">
+    <p class="label">{{ s.left | escape }}</p>
+    <p class="label">{{ s.right | escape }}</p>
+  </div>
+</section>

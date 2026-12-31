@@ -1,0 +1,49 @@
+---
+layout: default
+---
+{%- assign t = site.data.labels -%}
+<main data-pdp>
+
+<section class="wrap pdp">
+  <div class="pdp__gallery" data-p-gallery></div>
+
+  <div class="pdp__panel">
+    <p class="label"><a href="shop.html">{{ page.breadcrumb | escape }}</a> / <span data-p-cat></span></p>
+    <h1 class="display h-m" style="margin-top:16px" data-p-name></h1>
+    <p class="pdp__price" data-p-price></p>
+    <p class="lead" style="margin-top:20px" data-p-note></p>
+
+    <p class="label" style="margin-top:30px">{{ page.colour_label | escape }} — <span data-p-colour></span></p>
+    <p class="label" style="margin-top:10px" data-p-print-row>{{ page.print_label | escape }} — <span data-p-print></span></p>
+    {% if page.bundle_note.size > 0 %}<p class="small" style="margin-top:18px">{% include fmt.html text=page.bundle_note %}</p>{% endif %}
+
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:30px">
+      <p class="label">{{ page.size_label | escape }}</p>
+      {% if page.size_guide.label.size > 0 %}{% if page.size_guide.href.size > 0 %}<a class="link-u" style="border:0" href="{{ page.size_guide.href | escape }}">{{ page.size_guide.label | escape }}</a>{% else %}<button class="link-u" style="border:0">{{ page.size_guide.label | escape }}</button>{% endif %}{% endif %}
+    </div>
+    <div class="sizes"></div>
+
+    <button class="btn btn--fill btn--block" style="margin-top:26px" data-p-add>{{ t.add_to_bag | escape }} <i></i></button>
+    {% if page.shipping_note.size > 0 %}<p class="small" style="margin-top:14px;text-align:center">{% include fmt.html text=page.shipping_note %}</p>{% endif %}
+
+    <div style="margin-top:44px">
+      {% for a in page.accordions %}<div class="acc"{% if forloop.last %} style="border-bottom:1px solid var(--line)"{% endif %}>
+        <button class="acc__btn">{{ a.title | escape }} <i>+</i></button>
+        <div class="acc__panel">{% include paras.html text=a.text gap=" " last_gap="" %}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section--tight" style="padding-block:0" data-p-hero hidden></section>
+
+<section class="section--tight wrap">
+  <div class="section-head" style="margin-top:clamp(30px,5vw,70px)">
+    <h2 class="display h-m">{% include fmt.html text=page.related_heading accent="thin" %}</h2>
+    {% include btn.html b=page.related_link class="link-u" plain=true %}
+  </div>
+  <div class="products" data-related></div>
+</section>
+
+</main>

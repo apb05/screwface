@@ -1,0 +1,15 @@
+{% assign s = include.s %}<section class="section{% if s.dark %} dark{% else %} wrap{% endif %}"{% if s.anchor.size > 0 %} id="{{ s.anchor | escape }}"{% endif %}{% if s.flush %} style="padding-top:0"{% endif %}>
+  {% if s.dark %}<div class="wrap">{% endif %}
+  <div class="creed" data-reveal>
+    {% if s.label.size > 0 %}<p class="label{% if s.dark %} label--inv{% endif %}" style="margin-bottom:26px">{% include fmt.html text=s.label %}</p>{% endif %}
+    <p class="serif" style="font-size:clamp(1.9rem,5.2vw,4.4rem)">{% include fmt.html text=s.heading %}</p>
+    {% if s.text.size > 0 %}<p class="lead" style="margin-top:clamp(26px,4vw,44px)">{% include fmt.html text=s.text %}</p>{% endif %}
+    {% if s.closing.size > 0 %}<p class="creed__line">{% include fmt.html text=s.closing %}</p>{% endif %}
+    {% if s.button.label.size > 0 or s.link.label.size > 0 %}<div class="btn-row" style="justify-content:center;margin-top:clamp(30px,4vw,52px)">
+      {% if s.dark %}{% include btn.html b=s.button class="btn btn--inv" %}
+      {% include btn.html b=s.link class="link-u label--inv" plain=true %}{% else %}{% include btn.html b=s.button %}
+      {% include btn.html b=s.link class="link-u" plain=true %}{% endif %}
+    </div>{% endif %}
+  </div>
+  {% if s.dark %}</div>{% endif %}
+</section>

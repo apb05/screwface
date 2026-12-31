@@ -1,0 +1,22 @@
+{% assign s = include.s %}<section class="section dark"{% if s.anchor.size > 0 %} id="{{ s.anchor | escape }}"{% endif %}>
+  <div class="wrap split{% if s.media_side == "right" %} split--rev{% endif %}">
+    <div class="split__media{% if s.tall %} split__media--tall{% endif %}{% unless s.black_white %} split__media--soft{% endunless %}" data-reveal="zoom">
+      {% if s.video.size > 0 %}{% include video.html s=s %}{% else %}<img src="{{ s.image | escape }}" alt="{{ s.alt | escape }}" loading="lazy">{% endif %}
+    </div>
+    <div data-reveal>
+      {% if s.label.size > 0 %}<p class="kicker"><span class="label label--inv">{% include fmt.html text=s.label %}</span></p>{% endif %}
+      {% if s.heading.size > 0 %}{% if s.heading_size == "medium" %}<h2 class="display h-m" style="margin-bottom:26px">{% else %}<h2 class="display h-l" style="margin-bottom:clamp(24px,3vw,38px)">{% endif %}{% include fmt.html text=s.heading accent="thin" %}</h2>{% endif %}
+      {% if s.large_first %}<div class="passage">
+        {% include paras.html text=s.text big_first=true gap="" last_gap="" %}
+      </div>{% elsif s.facts.size > 0 %}{% include paras.html text=s.text class="lead" last_gap="34px" %}{% else %}{% include paras.html text=s.text class="lead" last_gap="" %}{% endif %}
+      {% if s.facts.size > 0 %}<dl>
+        {% for f in s.facts %}<div class="spec"><dt>{{ f.title | escape }}</dt><dd>{% include fmt.html text=f.text %}</dd></div>
+        {% endfor %}
+      </dl>{% endif %}
+      {% if s.signature.size > 0 %}<div class="sig"><span>{{ s.signature | escape }}</span></div>{% endif %}
+      {% if s.button.label.size > 0 %}<div class="btn-row" style="margin-top:clamp(28px,4vw,44px)">
+        {% include btn.html b=s.button class="btn btn--inv" cursor="Read" %}
+      </div>{% endif %}
+    </div>
+  </div>
+</section>

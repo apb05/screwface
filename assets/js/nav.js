@@ -3,7 +3,7 @@
    assets/js/nav.js
 
    Paints the primary nav, the drop slot, the mobile drawer and
-   the footer link columns from NAV (assets/js/nav.config.js).
+   the footer link columns from NAV (menus, edited in the CMS).
    Runs before main.js so the cart can paint into the bag count
    the same way it always has.
 
@@ -34,11 +34,12 @@
   /* "index.html#join" becomes "#join" when we are already on index,
      so on-page anchors keep jumping instead of reloading the page. */
   function href(h) {
+    h = (h || '#').trim();
     return ON_INDEX && h.indexOf('index.html#') === 0 ? h.slice('index.html'.length) : h;
   }
 
   function isCurrent(item) {
-    const [file, query] = item.href.split('#')[0].split('?');
+    const [file, query] = (item.href || '').split('#')[0].split('?');
     if (file !== HERE) return false;
     const want = new URLSearchParams(query || '').get('cat') || '';
     return want === HERE_CAT;
@@ -49,26 +50,28 @@
      A group left with fewer than two children loses its trigger —
      a dropdown holding one item reads worse than no dropdown. */
   function stocked(item) {
-    if (!item.cat) return true;
-    return typeof PRODUCTS !== 'undefined' && PRODUCTS.some(p => p.cat === item.cat);
+    const cat = new URLSearchParams((item.href || '').split('?')[1] || '').get('cat');
+    if (!cat) return true;
+    return typeof PRODUCTS !== 'undefined' && PRODUCTS.some(p => p.cat === cat);
   }
 
   function resolve(list) {
     return (list || []).reduce((keep, item) => {
-      if (!stocked(item)) return keep;
-      if (item.children) {
+      if (!item || !item.label || !stocked(item)) return keep;
+      if (item.children && item.children.length) {
         const kids = resolve(item.children);
         if (kids.length < 2) return keep;
         keep.push(Object.assign({}, item, { children: kids }));
       } else {
-        keep.push(item);
+        keep.push({ label: item.label, href: item.href });
       }
       return keep;
     }, []);
   }
 
   const PRIMARY = resolve(NAV.primary);
-  const DROP    = NAV.activeDrop || null;
+  const DROP    = NAV.active_drop && NAV.active_drop.label ? NAV.active_drop : null;
+  const FOOT    = NAV.footer || {};
 
   /* ---------- 3. BUILD ---------- */
   function link(item, cls) {
@@ -263,10 +266,10 @@
     if (links) {
       links.replaceChildren();
       /* the drawer carries the full footer set — info and socials both */
-      NAV.footer.info.concat(NAV.footer.follow).forEach(item => {
+      resolve(FOOT.info).concat(resolve(FOOT.follow)).forEach(item => {
         const li = document.createElement('li');
         const a = link(item);
-        if (/^https?:/.test(item.href)) { a.rel = 'noopener'; a.target = '_blank'; }
+        if (/^https?:/.test(item.href || '')) { a.rel = 'noopener'; a.target = '_blank'; }
         li.appendChild(a);
         links.appendChild(li);
       });
@@ -322,14 +325,14 @@
 
   /* ---------- 7. FOOTER COLUMNS ---------- */
   (function paintFooter() {
-    const map = { info: '[data-foot-info]', follow: '[data-foot-follow]' };
+    const map = { shop: '[data-foot-shop]', info: '[data-foot-info]', follow: '[data-foot-follow]' };
     Object.keys(map).forEach(key => {
       $$(map[key]).forEach(ul => {
         ul.replaceChildren();
-        NAV.footer[key].forEach(item => {
+        resolve(FOOT[key]).forEach(item => {
           const li = document.createElement('li');
           const a = link(item);
-          if (/^https?:/.test(item.href)) { a.rel = 'noopener'; a.target = '_blank'; }
+          if (/^https?:/.test(item.href || '')) { a.rel = 'noopener'; a.target = '_blank'; }
           li.appendChild(a);
           ul.appendChild(li);
         });

@@ -1,0 +1,34 @@
+# GitHub Pages builds the site from this automatically, for free, on every
+# save made in Pages CMS. Nothing in here needs editing day to day.
+title: Screw Face Product
+markdown: kramdown
+
+# "extra" is listed first on purpose: if a new page is ever given the same
+# name as a main page, the main page wins.
+collections:
+  extra:
+    output: true
+    permalink: /:name.html
+  pages:
+    output: true
+    permalink: /:name.html
+
+defaults:
+  - scope: { path: "" , type: extra }
+    values: { layout: default }
+  - scope: { path: "", type: pages }
+    values: { layout: default }
+
+  - scope: { path: "_pages/product.md", type: pages }
+    values: { layout: product }
+
+exclude:
+  - README.md
+  - Photos/
+  - _replaced-stills/
+  - igexport-*.jpg
+  - "Du Antonio*.mp4"
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/

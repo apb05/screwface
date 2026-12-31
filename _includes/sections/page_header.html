@@ -1,0 +1,9 @@
+{% assign s = include.s %}<section class="wrap phead"{% if s.anchor.size > 0 %} id="{{ s.anchor | escape }}"{% endif %}>
+  <div class="phead__row">
+    <div>
+      {% if s.label.size > 0 %}<p class="label" style="margin-bottom:18px">{% include fmt.html text=s.label %}</p>{% endif %}
+      <h1 class="display {% if s.heading_size == "medium" %}h-l{% else %}h-xl{% endif %}">{% include fmt.html text=s.heading accent="thin" %}</h1>
+    </div>
+    {% if s.text.size > 0 %}<p class="lead" style="max-width:38ch">{% include fmt.html text=s.text %}</p>{% endif %}
+  </div>
+</section>

@@ -1,0 +1,66 @@
+{
+  "brand_name": "Screw Face Product",
+  "brand_short": "SFP",
+  "location": "Toronto, Canada",
+  "logo": "assets/img/logo-mark.png",
+  "favicon": "",
+  "loader_words": [
+    "Screw",
+    "Face",
+    "Product"
+  ],
+  "loader_note": "Toronto",
+  "colour_dark": "#0a0a0b",
+  "colour_light": "#f4f2ed",
+  "colour_accent": "#ff2e17",
+  "font_heading": "Archivo",
+  "font_body": "Inter Tight",
+  "font_accent": "Instrument Serif",
+  "currency_symbol": "$",
+  "currency_code": "CAD",
+  "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "bundle": {
+    "category": "hoodies",
+    "tiers": [
+      {
+        "quantity": 2,
+        "total": 70
+      },
+      {
+        "quantity": 3,
+        "total": 100
+      },
+      {
+        "quantity": 4,
+        "total": 125
+      }
+    ]
+  },
+  "checkout_link": "",
+  "signup_link": "",
+  "footer": {
+    "heading": "Screw Face Product®",
+    "text": "A lifestyle brand founded by Toronto artist and entrepreneur Du Antonio. Wear where you came from. Represent where you're going.",
+    "address": "Toronto, Ontario\nCanada",
+    "shop_heading": "Shop",
+    "info_heading": "Info",
+    "follow_heading": "Follow",
+    "big_word": "Screw Face Product",
+    "tagline": "Product of my environment",
+    "legal": [
+      {
+        "label": "Privacy",
+        "href": ""
+      },
+      {
+        "label": "Terms",
+        "href": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{% assign s = include.s %}{% assign copies = 2 %}{% if s.items.size < 3 %}{% assign copies = 8 %}{% endif %}<div class="marquee{% if s.slow %} marquee--slow{% endif %}{% if s.reverse %} marquee--rev{% endif %}{% if s.dark %} dark{% endif %}"{% if s.anchor.size > 0 %} id="{{ s.anchor | escape }}"{% endif %}>
+  <div class="marquee__track">
+    {% for n in (1..copies) %}{% for item in s.items %}<span>{{ item | escape }}</span>{% endfor %}
+    {% endfor %}
+  </div>
+</div>

@@ -1,0 +1,1 @@
+{%- if include.b.label.size > 0 -%}<a class="{{ include.class | default: 'btn' }}"{% if include.style %} style="{{ include.style }}"{% endif %} href="{{ include.b.href | default: '#' | strip | escape }}"{% if include.cursor %} data-cursor="{{ include.cursor }}"{% endif %}>{{ include.b.label | escape }}{% unless include.plain %} <i></i>{% endunless %}</a>{%- endif -%}

@@ -1,0 +1,14 @@
+{% assign s = include.s %}{% assign slots = "a,b,c,d" | split: "," %}{% assign delays = "0,.1,.06,.14" | split: "," %}{% assign shown = 0 %}<section class="section--tight wrap"{% if s.anchor.size > 0 %} id="{{ s.anchor | escape }}"{% endif %}>
+  <div class="section-head">
+    <h2 class="display h-l">{% include fmt.html text=s.heading accent="thin" %}</h2>
+    {% if s.label.size > 0 %}<p class="label">{% include fmt.html text=s.label %}</p>{% endif %}
+  </div>
+  <div class="edit-grid">
+    {% for item in s.items %}{% assign p = site.data.products | where: "id", item.product | first %}{% if p and p.hidden != true %}{% assign slot = shown | modulo: 4 %}{% assign shown = shown | plus: 1 %}{% capture auto %}{{ p.name }} — {{ p.colour }}{% endcapture %}
+    <a class="ed ed--{{ slots[slot] }}" href="product.html?id={{ p.id | url_encode }}" data-reveal="mask"{% if slot > 0 %} style="--d:{{ delays[slot] }}s"{% endif %} data-cursor="View">
+      <div class="ed__media"><span class="ed__idx">{{ shown | prepend: "0" | slice: -2, 2 }}</span>
+        <img src="{{ item.image | default: p.photos[0] | escape }}" alt="{{ item.alt | default: auto | escape }}" loading="lazy"></div>
+      <div class="ed__cap"><span class="card__name">{{ item.caption | default: auto | escape }}</span><span class="small">{{ site.data.site.currency_symbol }}{{ p.price }}</span></div>
+    </a>{% endif %}{% endfor %}
+  </div>
+</section>

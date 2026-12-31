@@ -1,0 +1,17 @@
+{% assign s = include.s %}<section class="section dark"{% if s.anchor.size > 0 %} id="{{ s.anchor | escape }}"{% endif %}{% if s.flush %} style="padding-top:0"{% endif %}>
+  <div class="wrap join">
+    <div data-reveal>
+      {% if s.label.size > 0 %}<p class="kicker"><span class="label label--inv">{% include fmt.html text=s.label %}</span></p>{% endif %}
+      <h2 class="display h-l">{% include fmt.html text=s.heading accent="thin" %}</h2>
+      {% if s.text.size > 0 %}<p class="lead" style="margin-top:24px">{% include fmt.html text=s.text %}</p>{% endif %}
+    </div>
+    <form data-join data-reveal style="--d:.1s">
+      <div class="field">
+        <input type="email" name="email" required placeholder="{{ s.placeholder | escape }}" aria-label="Email address">
+        <button type="submit">{{ s.button_label | default: "Join" | escape }}</button>
+      </div>
+      {% if s.note.size > 0 %}<p class="small form-note">{% include fmt.html text=s.note %}</p>{% endif %}
+      <p class="form-ok" data-ok="{{ s.success | escape }}">{{ s.success | escape }}</p>
+    </form>
+  </div>
+</section>

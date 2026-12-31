@@ -1,0 +1,6 @@
+{% assign s = include.s %}<section class="section--tight wrap"{% if s.anchor.size > 0 %} id="{{ s.anchor | escape }}"{% endif %}>
+  <div class="{% if s.layout == "three" %}trio{% else %}pair{% endif %}">
+    {% for f in s.photos %}{% assign odd = forloop.index0 | modulo: 2 %}{% if s.layout == "three" %}{% assign col = forloop.index0 | modulo: 3 %}{% else %}{% assign col = odd %}{% endif %}<figure{% unless s.layout == "three" %} class="{% if odd == 1 %}short{% else %}tall{% endif %}"{% endunless %} data-reveal="mask"{% if col > 0 %} style="--d:{{ col | times: 0.12 }}s"{% endif %}><img src="{{ f.image | escape }}" alt="{{ f.alt | escape }}" loading="lazy"><figcaption class="ed__cap"><span class="small">{{ f.name | escape }}</span><span class="label">{{ f.caption | escape }}</span></figcaption></figure>
+    {% endfor %}
+  </div>
+</section>

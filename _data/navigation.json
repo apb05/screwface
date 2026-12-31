@@ -1,0 +1,110 @@
+{
+  "primary": [
+    {
+      "label": "Shop All",
+      "href": "shop.html",
+      "children": []
+    },
+    {
+      "label": "Hoodies",
+      "href": "shop.html?cat=hoodies",
+      "children": []
+    },
+    {
+      "label": "Tracksuits",
+      "href": "shop.html?cat=tracksuits",
+      "children": []
+    },
+    {
+      "label": "Accessories",
+      "href": "shop.html?cat=accessories",
+      "children": []
+    },
+    {
+      "label": "Lookbook",
+      "href": "lookbook.html",
+      "children": []
+    },
+    {
+      "label": "Story",
+      "href": "story.html",
+      "children": []
+    }
+  ],
+  "active_drop": {
+    "label": "",
+    "href": ""
+  },
+  "footer": {
+    "shop": [
+      {
+        "label": "All pieces",
+        "href": "shop.html"
+      },
+      {
+        "label": "Hoodies — $40",
+        "href": "shop.html?cat=hoodies"
+      },
+      {
+        "label": "Tracksuits — $70",
+        "href": "shop.html?cat=tracksuits"
+      },
+      {
+        "label": "4 for $125",
+        "href": "shop.html"
+      }
+    ],
+    "info": [
+      {
+        "label": "Our Story",
+        "href": "story.html"
+      },
+      {
+        "label": "The SFP Mindset",
+        "href": "story.html#mindset"
+      },
+      {
+        "label": "Contact",
+        "href": "index.html#join"
+      },
+      {
+        "label": "Shipping & Returns",
+        "href": "index.html#shipping-returns"
+      },
+      {
+        "label": "Size Guide",
+        "href": "index.html#size-guide"
+      },
+      {
+        "label": "SFP × Music",
+        "href": "index.html#music"
+      },
+      {
+        "label": "The Film",
+        "href": "index.html#journal"
+      },
+      {
+        "label": "Lookbook",
+        "href": "lookbook.html"
+      }
+    ],
+    "follow": [
+      {
+        "label": "Instagram",
+        "href": "https://instagram.com/"
+      },
+      {
+        "label": "TikTok",
+        "href": "https://tiktok.com/"
+      },
+      {
+        "label": "YouTube",
+        "href": "https://youtube.com/"
+      },
+      {
+        "label": "Newsletter",
+        "href": "index.html#join"
+      }
+    ]
+  }
+}

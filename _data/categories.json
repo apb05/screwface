@@ -1,0 +1,17 @@
+[
+  {
+    "id": "hoodies",
+    "label": "Hoodies",
+    "filter_label": "Hoodies — $40"
+  },
+  {
+    "id": "tracksuits",
+    "label": "Tracksuits",
+    "filter_label": "Tracksuits — $70"
+  },
+  {
+    "id": "accessories",
+    "label": "Accessories",
+    "filter_label": "Accessories"
+  }
+]

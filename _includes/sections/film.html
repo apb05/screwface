@@ -1,0 +1,12 @@
+{% assign s = include.s %}<section class="campaign"{% if s.anchor.size > 0 %} id="{{ s.anchor | escape }}"{% endif %}>
+  {% if s.video.size > 0 %}{% include video.html s=s %}{% else %}<img src="{{ s.image | escape }}" alt="" style="width:100%;height:100%;object-fit:cover">{% endif %}
+  <div class="campaign__inner">
+    <div data-reveal>
+      {% if s.label.size > 0 %}<p class="label label--inv" style="margin-bottom:22px">{% include fmt.html text=s.label %}</p>{% endif %}
+      <p class="serif">{% include fmt.html text=s.heading %}</p>
+      {% if s.button.href contains "shop" %}{% include btn.html b=s.button class="btn btn--inv" style="margin-top:34px" %}{% else %}{% include btn.html b=s.button class="btn btn--inv" style="margin-top:34px" cursor="Watch" %}{% endif %}
+    </div>
+  </div>
+  {% if s.tag_left.size > 0 %}<span class="label label--inv campaign__tag">{{ s.tag_left | escape }}</span>{% endif %}
+  {% if s.tag_right.size > 0 %}<span class="label label--inv campaign__tag2">{{ s.tag_right | escape }}</span>{% endif %}
+</section>

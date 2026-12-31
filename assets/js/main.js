@@ -7,16 +7,41 @@
   const $  = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
   const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const money = n => '$' + n.toLocaleString('en-US');
-  const moneyCAD = n => money(n) + ' CAD';
+  const money = n => SITE.symbol + n.toLocaleString('en-US');
+  const moneyCAD = n => (money(n) + ' ' + SITE.currency).trim();
+  const T = (key, vars) => String(LABELS[key] || '').replace(/\{(\w+)\}/g,
+    (m, k) => (vars && k in vars ? vars[k] : m));
+  /* CMS text goes into markup below, so quotes and < > must be made safe */
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g,
+    c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const sizesOf = p => (p.sizes && p.sizes.length ? p.sizes : SITE.sizes);
+  const soldOut = (p, size) => !!p.sold_out || (p.sold_out_sizes || []).includes(size);
+  /* quick-add picks M, or the first size still in stock */
+  const quickSize = p => {
+    const ok = sizesOf(p).filter(s => !soldOut(p, s));
+    return ok.includes('M') ? 'M' : ok[0];
+  };
 
-  /* Hoodie bundle pricing: 1 $40 · 2 $70 · 3 $100 · 4 $125.
-     Past four the tiers stack — every full four is $125, the remainder
-     is charged at its own tier price. */
-  function hoodieTotal(n) {
-    if (n <= 0) return 0;
-    const sets = Math.floor(n / 4), rest = n % 4;
-    return sets * HOODIE_TIERS[4] + HOODIE_TIERS[rest];
+  /* Bundle pricing, set in the CMS (Settings → Bundle deal). The biggest deal
+     is applied first and repeats: with 4 for $125, five hoodies are $125 + one
+     at its own price. The dearest pieces go into the deal first, and a deal
+     never costs more than buying the pieces one by one. */
+  const DEALS = ((SITE.bundle && SITE.bundle.tiers) || [])
+    .map(t => ({ quantity: Number(t.quantity), total: Number(t.total) }))
+    .filter(t => t.quantity > 0 && t.total > 0)
+    .sort((x, y) => x.quantity - y.quantity);
+  const inBundle = cat => !!SITE.bundle && cat === SITE.bundle.category;
+
+  function bundleTotal(prices) {
+    const left = prices.slice().sort((x, y) => y - x);
+    let total = 0;
+    while (left.length) {
+      const deal = DEALS.filter(t => t.quantity <= left.length).pop();
+      const take = left.splice(0, deal ? deal.quantity : 1);
+      const full = take.reduce((s, n) => s + n, 0);
+      total += deal ? Math.min(deal.total, full) : full;
+    }
+    return total;
   }
 
   /* ---------- 1. PRELOADER ---------- */
@@ -168,20 +193,23 @@
 
   /* ---------- 8. PRODUCT RENDERING ---------- */
   function cardHTML(p, i) {
-    const flag = p.flag ? `<span class="card__flag">${p.flag}</span>` : '';
-    const sw = (p.colours || []).map(c => `<i style="background:${c}"></i>`).join('');
+    const badge = p.sold_out ? T('sold_out') : p.flag;
+    const flag = badge ? `<span class="card__flag">${esc(badge)}</span>` : '';
+    const sw = (p.swatches || []).map(c => `<i style="background:${esc(c)}"></i>`).join('');
+    const front = p.photos[0] || '', back = p.photos[1] || front;
+    const name = esc(p.name);
     return `
-    <article class="card" data-reveal data-cat="${p.cat}" data-price="${p.price}" data-id="${p.id}" style="--d:${(i % 4) * 0.06}s">
-      <a class="card__media" href="product.html?id=${p.id}" data-cursor="View">
+    <article class="card" data-reveal data-cat="${esc(p.cat)}" data-price="${p.price}" data-id="${esc(p.id)}" style="--d:${(i % 4) * 0.06}s">
+      <a class="card__media" href="product.html?id=${encodeURIComponent(p.id)}" data-cursor="View">
         ${flag}
-        <img class="a" src="${IMG(p.a)}" alt="${p.name} — front" loading="lazy">
-        <img class="b" src="${IMG(p.b)}" alt="${p.name} — alternate" loading="lazy">
+        <img class="a" src="${esc(front)}" alt="${name} — front" loading="lazy">
+        <img class="b" src="${esc(back)}" alt="${name} — alternate" loading="lazy">
       </a>
-      <button class="card__quick" data-add="${p.id}">Add — ${money(p.price)}</button>
+      ${quickSize(p) ? `<button class="card__quick" data-add="${esc(p.id)}">${esc(T('quick_add'))} — ${money(p.price)}</button>` : ''}
       <div class="card__info">
         <div>
-          <h3 class="card__name">${p.name}</h3>
-          <p class="card__meta">${p.colour}</p>
+          <h3 class="card__name">${name}</h3>
+          <p class="card__meta">${esc(p.colour)}</p>
           <div class="card__swatches">${sw}</div>
         </div>
         <span class="card__price">${money(p.price)}</span>
@@ -195,7 +223,7 @@
     $$('[data-add]', el).forEach(b => b.addEventListener('click', ev => {
       ev.preventDefault();
       const p = PRODUCTS.find(x => x.id === b.dataset.add);
-      if (p) Cart.add(p, 'M');
+      if (p) Cart.add(p, quickSize(p));
     }));
     // re-run reveal for freshly injected nodes
     if (REDUCED) { $$('[data-reveal]', el).forEach(n => n.classList.add('in')); return; }
@@ -216,7 +244,7 @@
          imagery from the catalogue so an old bag can't show a stale price */
       this.items = raw.reduce((keep, line) => {
         const p = PRODUCTS.find(x => x.id === line.id);
-        if (p) keep.push({ id: p.id, name: p.name, price: p.price, img: p.a,
+        if (p) keep.push({ id: p.id, name: p.name, price: p.price, img: p.photos[0] || '',
                            cat: p.cat, colour: p.colour, size: line.size, qty: line.qty });
         return keep;
       }, []);
@@ -226,10 +254,10 @@
     add(p, size) {
       const line = this.items.find(i => i.id === p.id && i.size === size);
       if (line) line.qty += 1;
-      else this.items.push({ id: p.id, name: p.name, price: p.price, img: p.a,
+      else this.items.push({ id: p.id, name: p.name, price: p.price, img: p.photos[0] || '',
                              cat: p.cat, colour: p.colour, size, qty: 1 });
       this.save(); this.paint(); openDrawer();
-      toast(`${p.name} — added`);
+      toast(T('added', { name: p.name }));
     },
     remove(idx) { this.items.splice(idx, 1); this.save(); this.paint(); },
     bump(idx, d) {
@@ -241,12 +269,14 @@
     },
     /* list price, before any bundle is applied */
     gross() { return this.items.reduce((s, i) => s + i.price * i.qty, 0); },
-    hoodieQty() {
-      return this.items.reduce((s, i) => s + (i.cat === 'hoodies' ? i.qty : 0), 0);
+    /* one entry per piece that counts toward the bundle deal */
+    bundlePrices() {
+      return this.items.reduce((all, i) =>
+        inBundle(i.cat) ? all.concat(Array(i.qty).fill(i.price)) : all, []);
     },
     total() {
-      const other = this.items.reduce((s, i) => s + (i.cat === 'hoodies' ? 0 : i.price * i.qty), 0);
-      return hoodieTotal(this.hoodieQty()) + other;
+      const other = this.items.reduce((s, i) => s + (inBundle(i.cat) ? 0 : i.price * i.qty), 0);
+      return bundleTotal(this.bundlePrices()) + other;
     },
     saved() { return this.gross() - this.total(); },
     count() { return this.items.reduce((s, i) => s + i.qty, 0); },
@@ -263,27 +293,30 @@
       if (savedRow) savedRow.hidden = this.saved() <= 0;
       const nudge = $('[data-bundle-nudge]');
       if (nudge) {
-        const n = this.hoodieQty();
-        const next = n < 4 ? n + 1 : 0;
-        nudge.textContent = next
-          ? `Add ${next === 1 ? 'a hoodie' : 'one more hoodie'} — ${next} for ${money(HOODIE_TIERS[next])}`
-          : 'Best bundle price applied';
+        const n = this.bundlePrices().length;
+        const next = DEALS.find(t => t.quantity > n);
+        const single = PRODUCTS.filter(p => inBundle(p.cat)).map(p => p.price).sort((x, y) => x - y)[0];
+        if (!DEALS.length || single === undefined) nudge.textContent = '';
+        else if (!n) nudge.textContent = T('nudge_empty', { price: money(single) });
+        else if (next) nudge.textContent = T(next.quantity - n === 1 ? 'nudge_one' : 'nudge_many',
+          { more: next.quantity - n, quantity: next.quantity, price: money(next.total) });
+        else nudge.textContent = T('nudge_best');
       }
       if (!body) return;
       if (!this.items.length) {
-        body.innerHTML = `<div class="drawer__empty"><p class="label">Your bag is empty</p>
-          <p class="small" style="margin-top:10px">Nothing selected yet.</p>
-          <a class="btn" style="margin-top:22px" href="shop.html">Browse the drop <i></i></a></div>`;
+        body.innerHTML = `<div class="drawer__empty"><p class="label">${esc(T('empty_title'))}</p>
+          <p class="small" style="margin-top:10px">${esc(T('empty_text'))}</p>
+          <a class="btn" style="margin-top:22px" href="shop.html">${esc(T('empty_button'))} <i></i></a></div>`;
         return;
       }
       body.innerHTML = this.items.map((i, n) => `
         <div class="citem">
-          <img src="${IMG(i.img)}" alt="${i.name}">
+          <img src="${esc(i.img)}" alt="${esc(i.name)}">
           <div>
             <div class="citem__top">
               <div>
-                <p class="citem__name">${i.name}</p>
-                <p class="card__meta">${i.colour || ''} · Size ${i.size}</p>
+                <p class="citem__name">${esc(i.name)}</p>
+                <p class="card__meta">${esc(i.colour)} · ${esc(T('size'))} ${esc(i.size)}</p>
               </div>
               <span class="card__price">${money(i.price * i.qty)}</span>
             </div>
@@ -293,7 +326,7 @@
                 <span>${i.qty}</span>
                 <button data-q="1" data-i="${n}" aria-label="Increase quantity">+</button>
               </div>
-              <a class="citem__rm" data-rm="${n}" href="#">Remove</a>
+              <a class="citem__rm" data-rm="${n}" href="#">${esc(T('remove'))}</a>
             </div>
           </div>
         </div>`).join('');
@@ -343,7 +376,7 @@
         if (s === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
         renderGrid(grid, list);
         const c = $('[data-count]');
-        if (c) c.textContent = String(list.length).padStart(2, '0') + ' pieces';
+        if (c) c.textContent = String(list.length).padStart(2, '0') + ' ' + T('pieces');
       };
       chips.forEach(ch => ch.addEventListener('click', () => {
         chips.forEach(x => x.classList.remove('on'));
@@ -372,62 +405,86 @@
       });
     });
 
-    /* -- size picker -- */
-    $$('.size').forEach(s => s.addEventListener('click', () => {
-      if (s.classList.contains('off')) return;
-      $$('.size').forEach(x => x.classList.remove('on'));
-      s.classList.add('on');
-    }));
-
     /* -- PDP -- */
     const pdp = $('[data-pdp]');
     if (pdp && typeof PRODUCTS !== 'undefined') {
       const id = new URLSearchParams(location.search).get('id');
       const p = PRODUCTS.find(x => x.id === id) || PRODUCTS[0];
+      if (!p) return;
       const set = (sel, val) => { const n = $(sel); if (n) n.textContent = val; };
       set('[data-p-name]', p.name);
       set('[data-p-price]', moneyCAD(p.price));
       set('[data-p-colour]', p.colour);
-      set('[data-p-note]', p.note);
-      set('[data-p-cat]', p.cat.toUpperCase());
+      set('[data-p-note]', p.note || '');
+      const cat = CATEGORIES.find(c => c.id === p.cat);
+      set('[data-p-cat]', ((cat && cat.label) || p.cat).toUpperCase());
+
+      /* -- size picker -- M is preselected, or the first size in stock */
+      const sizeBox = $('.sizes');
+      if (sizeBox) {
+        const pre = quickSize(p);
+        sizeBox.innerHTML = sizesOf(p).map(z => {
+          const off = soldOut(p, z);
+          return `<button class="size${off ? ' off' : ''}${z === pre ? ' on' : ''}"${off ? ' disabled' : ''}>${esc(z)}</button>`;
+        }).join('');
+        $$('.size', sizeBox).forEach(b => b.addEventListener('click', () => {
+          $$('.size', sizeBox).forEach(x => x.classList.remove('on'));
+          b.classList.add('on');
+        }));
+      }
       const gal = $('[data-p-gallery]');
       if (gal) {
         /* the same model from four angles: front, back, left, right — a 2×2 grid */
-        const shots = (p.model || [p.a, p.b]).filter((v, i, arr) => v && arr.indexOf(v) === i);
+        const shots = p.photos;
         const views = ['front', 'back', 'left side', 'right side'];
         gal.innerHTML = shots.map((s, i) =>
-          `<figure><img src="${IMG(s)}" alt="${p.name} in ${p.colour} — ${views[i] || 'view ' + (i + 1)}" loading="${i ? 'lazy' : 'eager'}"></figure>`
+          `<figure><img src="${esc(s)}" alt="${esc(p.name)} in ${esc(p.colour)} — ${views[i] || 'view ' + (i + 1)}" loading="${i ? 'lazy' : 'eager'}"></figure>`
         ).join('');
       }
       const heroEl = $('[data-p-hero]');
-      if (heroEl && p.hero) {
+      if (heroEl && p.wide_photo) {
         heroEl.innerHTML =
           `<figure style="position:relative;overflow:hidden;aspect-ratio:16/9" data-reveal="zoom">
-             <img src="${IMG(p.hero)}" alt="${p.heroAlt || ''}" style="width:100%;height:100%;object-fit:cover" loading="lazy">
-             <figcaption class="label label--inv" style="position:absolute;left:var(--pad);bottom:22px;text-shadow:0 1px 14px rgba(0,0,0,.6)">${p.heroTag || ''}</figcaption>
+             <img src="${esc(p.wide_photo)}" alt="${esc(p.name)}" style="width:100%;height:100%;object-fit:cover" loading="lazy">
+             <figcaption class="label label--inv" style="position:absolute;left:var(--pad);bottom:22px;text-shadow:0 1px 14px rgba(0,0,0,.6)">${esc(p.wide_photo_caption)}</figcaption>
            </figure>`;
         heroEl.hidden = false;
       }
 
       const addBtn = $('[data-p-add]');
+      if (addBtn && !quickSize(p)) { addBtn.textContent = T('sold_out'); addBtn.disabled = true; }
       addBtn && addBtn.addEventListener('click', () => {
         const chosen = $('.size.on');
-        if (!chosen) { toast('Select a size first'); return; }
+        if (!chosen) { toast(T('pick_size')); return; }
         Cart.add(p, chosen.textContent.trim());
       });
       const rel = $('[data-related]');
       if (rel) renderGrid(rel, PRODUCTS.filter(x => x.id !== p.id).slice(0, 4));
-      set('[data-p-print]', p.print);
-      document.title = p.name + ' — ' + p.colour + ' — Screw Face Product';
+      set('[data-p-print]', p.print || '');
+      const printRow = $('[data-p-print-row]');
+      if (printRow) printRow.hidden = !p.print;
+      document.title = p.name + ' — ' + p.colour + ' — ' + SITE.name;
     }
 
-    /* -- newsletter -- */
-    $$('form[data-join]').forEach(f => f.addEventListener('submit', e => {
+    /* -- newsletter -- sends to the sign-up link from Settings when one is set */
+    $$('form[data-join]').forEach(f => f.addEventListener('submit', async e => {
       e.preventDefault();
       const ok = $('.form-ok', f);
-      ok && ok.classList.add('on');
+      const say = msg => {
+        if (!ok) return;
+        ok.textContent = msg;
+        ok.classList.add('on');
+        setTimeout(() => ok.classList.remove('on'), 4000);
+      };
+      if (SITE.signupLink) {
+        try {
+          const res = await fetch(SITE.signupLink, {
+            method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error(res.status);
+        } catch (err) { say(T('signup_error')); return; }
+      }
+      say(ok ? ok.dataset.ok : '');
       f.reset();
-      setTimeout(() => ok && ok.classList.remove('on'), 4000);
     }));
 
     /* -- video autoplay guard (mobile / low-power) -- */

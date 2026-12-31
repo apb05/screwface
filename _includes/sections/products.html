@@ -1,0 +1,13 @@
+{% assign s = include.s %}{% assign live = 0 %}{% for p in site.data.products %}{% unless p.hidden %}{% assign live = live | plus: 1 %}{% endunless %}{% endfor %}<section class="section wrap"{% if s.anchor.size > 0 %} id="{{ s.anchor | escape }}"{% endif %}>
+  <div class="section-head">
+    <h2 class="display h-l">{% include fmt.html text=s.heading accent="thin" %}</h2>
+    <div style="display:flex;gap:26px;align-items:baseline">
+      {% if s.label.size > 0 %}<p class="label">{% include fmt.html text=s.label %}</p>{% endif %}
+      {% assign linktext = s.link.label | replace: "{count}", live %}{% if s.link.label.size > 0 %}<a class="link-u" href="{{ s.link.href | default: "#" | escape }}">{{ linktext | escape }}</a>{% endif %}
+    </div>
+  </div>
+  <div class="products" data-grid data-limit="{{ s.limit | default: 0 }}"></div>
+  {% if s.button.label.size > 0 %}<div style="display:flex;justify-content:center;margin-top:clamp(34px,5vw,64px)">
+    {% include btn.html b=s.button %}
+  </div>{% endif %}
+</section>

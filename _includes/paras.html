@@ -1,0 +1,11 @@
+{%- comment -%} A blank line in the CMS starts a new paragraph. {%- endcomment -%}
+{%- assign para_html = include.text | strip | newline_to_br | strip_newlines | replace: '<br /> <br />', '<br /><br />' -%}
+{%- assign paras = para_html | split: '<br /><br />' -%}
+{%- for p in paras -%}
+{%- assign mb = include.gap | default: '24px' -%}
+{%- if include.big_first -%}{%- assign mb = '' -%}{%- endif -%}
+{%- if forloop.last -%}{%- assign mb = include.last_gap -%}{%- endif -%}
+{%- assign para = p | replace: '<br />', '
+' -%}
+<p{% if include.class %} class="{{ include.class }}"{% elsif include.big_first and forloop.first %} class="first"{% endif %}{% if mb and mb != '' %} style="margin-bottom:{{ mb }}"{% endif %}>{% include fmt.html text=para %}</p>
+{% endfor -%}

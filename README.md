@@ -1,79 +1,60 @@
 # SCREW FACE PRODUCT — website
 
-Four-page store front for the Winter 26 drop. Static HTML, CSS and vanilla JS —
-no build step, no dependencies, no framework.
+Store front for the Winter 26 drop. All content is edited in **Pages CMS**; GitHub Pages
+rebuilds the site by itself (with Jekyll) after every save. No servers, no paid services.
+
+## Editing the site (no code)
+
+1. Go to <https://app.pagescms.org> and sign in with the GitHub account that owns the repo.
+2. First time only: install the Pages CMS GitHub App and give it access to `screwface`.
+3. Open `screwface`, change something, press **Save**. The live site updates in a minute or two.
+
+| In the CMS | What it changes |
+|---|---|
+| Shop → Products | Add, remove, reorder, hide, sold out, prices, photos, sizes |
+| Shop → Categories | Product groups and the shop filter buttons |
+| Shop → Product page text | Fold-out info, size guide link, notes |
+| Pages → Home / Shop / Lookbook / Our Story | Every section: edit, drag to reorder, add, delete |
+| Pages → Extra pages | Create new pages. "Size Guide" becomes `size-guide.html`; link to it from Menus |
+| Menus | Top menu, dropdowns, current drop, footer links, social links |
+| Settings | Colours, fonts, logo, sizes, bundle deal, checkout link, sign-up link, footer |
+| Buttons and small text | Every button, bag message and small label |
+| Photos / Videos | The media libraries |
+
+Good to know:
+
+- **Text styles:** a new line is a line break. `*asterisks*` give the light or italic accent style.
+- **Prices in sentences** ("four for $125") are ordinary text. After a price change, also check
+  Home, Shop, Lookbook, Product page text, Categories and the footer menu.
+- **Uploads:** photos up to 10 MB (2000px wide is plenty), videos up to 20 MB. For the music
+  video, paste a YouTube link in its section instead.
+- **Undo:** every save is a commit, so any earlier version can be restored from GitHub history.
+- **Collection names:** proper names (The First Cut), never seasons or dates.
+- **Someone else editing:** invite them by email under Collaborators; they need no GitHub account.
+
+## How it is built
 
 ```
-index.html        Home — film hero, the words, product grid, the drop,
-                  bundle pricing, lookbook rail, prints, list sign-up
-shop.html         Filterable grid — hoodies / tracksuits
-product.html      PDP — front, back, print detail, sizes, accordions
-lookbook.html     Winter 26 lookbook — Looks 01–05
-assets/img/       Product photography + stills pulled from the film
-assets/video/     Four clips cut from SFP Video.mp4
-assets/js/data.js Catalogue — 8 pieces, prices, prints, colourways
-assets/js/main.js All behaviour, including the bundle maths
+.pages.yml           What the CMS shows (forms and fields)
+_data/*.json         Products, categories, menus, settings, small text
+_pages/*.md          The main pages, each a list of sections
+_extra/*.md          Pages created in the CMS
+_includes/sections/  One template per section type
+_layouts/            Page shell, and the product page
+assets/js/data.js    Generated from _data at build time
+assets/js/main.js    Behaviour, including the bundle maths
 ```
 
-## Run it
-
-```bash
-python3 -m http.server 8000
-# → http://localhost:8000
-```
-
-Open `index.html` directly if you prefer; `product.html?id=…` reads a query string,
-so a server is better for the PDP.
+Do not add a `.nojekyll` file: it would switch the build off. To run it locally you need Ruby:
+`gem install jekyll -v 3.10.0 && jekyll serve`.
 
 ## Pricing
 
-Hoodies are $40 CAD. The bundle is applied automatically in the bag — nothing to enter.
-
-| Hoodies | Price |
-|---|---|
-| 1 | $40 |
-| 2 | $70 |
-| 3 | $100 |
-| 4 | $125 |
-
-Past four the tiers stack: every full four is $125 and the remainder is charged at its
-own tier (5 → $165, 6 → $195, 7 → $225, 8 → $250). The No Evil tracksuit is $70 for the
-set and is priced on its own — it does not count toward a hoodie bundle.
-
-All of this lives in two places:
-
-```js
-// assets/js/data.js
-const HOODIE_TIERS = [0, 40, 70, 100, 125];
-// assets/js/main.js
-function hoodieTotal(n) { … }
-```
-
-Change the tiers and the bag, the nudge line ("add one more hoodie — 3 for $100") and
-the PDP copy all follow. The written prices in the marquees and body copy are hand-typed
-in the HTML — search for `$125` if you change them.
+A bundle deal applies to one category (Settings → Bundle deal) and is worked out in the bag.
+The biggest deal is applied first and repeats, and leftovers pay their own price
+(5 hoodies → $165, 6 → $195, 7 → $225, 8 → $250). The No Evil tracksuit is priced on its own.
 
 ## The catalogue
-
-Eight pieces in `assets/js/data.js`. Each entry drives the shop grid, the home grid,
-the PDP and the bag:
-
-```js
-{ id:'sfp-red', name:'Product Of My Environment Hoodie', cat:'hoodies', price:40,
-  colour:'Red', colours:['#96222f'], flag:'',
-  a:'red-1', b:'red-2', detail:'red-3',
-  print:'product of my environment',
-  note:'…' }
-```
-
-`a` is the card image and `b` its hover — the on-model front and back, so every grid on
-the site (home, shop, related) is the worn set and hovering a card turns the piece around.
-`model`, `render` and `photo` hold the three sources, and `detail` is the wide print crop.
-All are filenames in `assets/img`; `cat` must match a chip's `data-cat` in `shop.html`.
-
-The product page gallery reads: **model front · model three-quarter · model back · flat
-render front · flat render back** — four half-width shots and one wide one, so the grid
-always closes evenly. Every shot in it sits on white.
 
 | Piece | Colourways | Print |
 |---|---|---|
@@ -97,8 +78,7 @@ the product gallery.
 **Photography** — your twelve flat-lays, cut to 4:5 plus a 16:10 crop of the print area.
 These were shot on carpet and a wood floor, so they are **not currently used on the site** —
 the product page shows the renders, which are already on white. They are still in
-`assets/img` and still mapped in `data.js` as `photo` and `detail`, so putting them back is
-a one-line change in the gallery in `main.js`. Where each came from:
+`assets/img`, so any of them can be picked in a product's Photos in the CMS. Where each came from:
 
 | File | Source |
 |---|---|
@@ -181,7 +161,7 @@ Following the client's notes (more women, different faces, and only the SFP symb
   `grayscale(1)` to the `filter` on `.card__media img`, `.ed__media img`,
   `.hslide__media img` and `.pdp__gallery img` in `style.css`.
 - The bag drops any line whose product id has left the catalogue, and re-reads price and
-  imagery from `data.js` on load — an old bag can never show a stale price.
+  imagery from the catalogue on load — an old bag can never show a stale price.
 
 ## Still needed
 
@@ -190,8 +170,9 @@ Following the client's notes (more women, different faces, and only the SFP symb
   go straight back into the product gallery.
 - Size chart. The PDP says "message us for measurements" in the meantime.
 - Real shipping and returns terms — the current copy is deliberately vague.
-- The bag is front-end only; `Checkout` is a dead link. Wire it to your commerce backend.
-- The list sign-up fakes its success state — no endpoint attached.
+- The bag is front-end only. `Checkout` goes nowhere until Settings → Checkout link is set, and
+  that link does not receive the bag's contents.
+- The list sign-up shows its thank-you but saves nothing until Settings → Email sign-up link is set.
 - The menu and bag drawer don't trap focus; worth adding before launch.
 
 ### Lifestyle photos — second pass

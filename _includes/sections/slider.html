@@ -1,0 +1,13 @@
+{% assign s = include.s %}<section class="section--tight dark"{% if s.anchor.size > 0 %} id="{{ s.anchor | escape }}"{% endif %} style="padding-bottom:clamp(44px,6vw,90px)">
+  <div class="wrap section-head" style="margin-bottom:clamp(22px,3vw,40px)">
+    <h2 class="display h-l">{% include fmt.html text=s.heading accent="thin" %}</h2>
+    {% assign lbl = s.label | replace: "{count}", s.photos.size %}{% if s.label.size > 0 %}<p class="label label--inv">{% include fmt.html text=lbl %}</p>{% endif %}
+  </div>
+  <div class="hscroll">
+    <div class="hscroll__track">
+      {% for f in s.photos %}<figure class="hslide hslide--wide" data-cursor="{{ f.name | escape }}"><div class="hslide__media"><img src="{{ f.image | escape }}" alt="{{ f.alt | escape }}" loading="lazy"></div><figcaption class="hslide__cap"><span class="small">{{ f.name | escape }}</span><span class="label label--inv">{{ f.caption | escape }}</span></figcaption></figure>
+      {% endfor %}
+    </div>
+    <div class="hscroll__bar"><span class="hscroll__thumb"></span></div>
+  </div>
+</section>

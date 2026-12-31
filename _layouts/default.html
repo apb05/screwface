@@ -1,0 +1,111 @@
+{%- assign cfg = site.data.site -%}{%- assign t = site.data.labels -%}{%- assign ver = site.time | date: '%s' -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }}</title>
+<meta name="description" content="{{ page.description | strip | escape }}">
+{% include theme.html %}
+</head>
+<body>
+{% if page.show_loader %}
+<!-- PRELOADER -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__inner">
+    {% for w in cfg.loader_words %}<span class="loader__word">{{ w | escape }}</span>
+    {% endfor %}
+  </div>
+  <div class="loader__bar">
+    <span class="loader__pct num">000</span>
+    <span class="loader__track"><i class="loader__fill"></i></span>
+    <span class="loader__pct">{{ cfg.loader_note | escape }}</span>
+  </div>
+</div>
+{% endif %}
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><div class="cursor__dot"></div></div>
+<div class="cursor__ring" aria-hidden="true"><span></span></div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="{{ cfg.brand_name | escape }} — home"><span class="brand__mark" aria-hidden="true"></span><span>{{ cfg.brand_name | escape | replace: ' ', '&nbsp;' }}<sup>{{ cfg.brand_short | escape }}</sup></span></a>
+    <nav class="nav__links" aria-label="Primary" data-nav-primary></nav>
+    <div class="nav__utils">
+      <a href="shop.html" class="u-hide-sm">{{ t.search | escape }}</a>
+      <button data-cart-open>{{ t.bag | escape }} <span class="cart-count">(0)</span></button>
+      <button class="burger" data-menu-open aria-label="Menu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- MENU -->
+<div class="menu" id="site-menu" role="dialog" aria-label="Menu" aria-modal="true" hidden>
+  <button class="menu__close" data-menu-close>{{ t.close | escape }}</button>
+  <ul class="menu__list" data-nav-drawer></ul>
+  <div class="menu__foot">
+    <ul class="menu__links" data-nav-drawer-foot></ul>
+    <span class="label label--inv">{{ cfg.location | escape }}</span>
+  </div>
+</div>
+
+{% if page.layout == 'product' %}{{ content }}{% else %}<main>
+{% for section in page.sections %}
+{% include sections/{{ section.type }}.html s=section %}
+{% endfor %}
+</main>{% endif %}
+
+<!-- FOOTER -->
+<footer class="footer dark">
+  <div class="wrap footer__cols">
+    <div>
+      <h4>{{ cfg.footer.heading | escape }}</h4>
+      <p class="lead" style="max-width:34ch">{% include fmt.html text=cfg.footer.text %}</p>
+      <p class="small" style="margin-top:20px">{% include fmt.html text=cfg.footer.address %}</p>
+    </div>
+    <div>
+      <h4>{{ cfg.footer.shop_heading | escape }}</h4>
+      <ul data-foot-shop></ul>
+    </div>
+    <div>
+      <h4>{{ cfg.footer.info_heading | escape }}</h4>
+      <ul data-foot-info></ul>
+    </div>
+    <div>
+      <h4>{{ cfg.footer.follow_heading | escape }}</h4>
+      <ul data-foot-follow></ul>
+    </div>
+  </div>
+  <span class="footer__word">{{ cfg.footer.big_word | escape }}</span>
+  <div class="wrap footer__base">
+    <span class="label label--inv">© <span data-year>{{ site.time | date: '%Y' }}</span> {{ cfg.brand_name | escape }}</span>
+    <span class="label label--inv">{{ cfg.footer.tagline | escape }}</span>
+    <span class="label label--inv">{% for l in cfg.footer.legal %}{% if l.href.size > 0 %}<a href="{{ l.href | escape }}">{{ l.label | escape }}</a>{% else %}{{ l.label | escape }}{% endif %}{% unless forloop.last %} · {% endunless %}{% endfor %}</span>
+  </div>
+</footer>
+
+<!-- CART -->
+<div class="scrim"></div>
+<aside class="drawer" aria-label="Shopping bag">
+  <div class="drawer__head">
+    <span class="label">{{ t.bag_title | escape }} <span class="cart-count">(0)</span></span>
+    <button class="label" data-cart-close>{{ t.close | escape }}</button>
+  </div>
+  <div class="drawer__body"></div>
+  <div class="drawer__foot">
+    <p class="label" style="margin-bottom:12px" data-bundle-nudge></p>
+    <div class="drawer__row"><span>{{ t.bag_subtotal | escape }}</span><span data-cart-gross>{{ cfg.currency_symbol }}0</span></div>
+    <div class="drawer__row drawer__row--save" data-saved-row hidden><span>{{ t.bag_discount | escape }}</span><span data-cart-saved>− {{ cfg.currency_symbol }}0</span></div>
+    <div class="drawer__row drawer__row--total"><span>{{ t.bag_total | escape }}</span><strong data-cart-total>{{ cfg.currency_symbol }}0 {{ cfg.currency_code }}</strong></div>
+    <div class="drawer__row"><span class="small">{{ t.bag_shipping | escape }}</span><span class="small">{{ t.bag_shipping_note | escape }}</span></div>
+    <a class="btn btn--fill btn--block" style="margin-top:16px" href="{{ cfg.checkout_link | default: '#' | escape }}">{{ t.checkout | escape }} <i></i></a>
+  </div>
+</aside>
+<div class="toast"></div>
+
+<script src="assets/js/data.js?v={{ ver }}"></script>
+<script src="assets/js/nav.js?v={{ ver }}"></script>
+<script src="assets/js/main.js?v={{ ver }}"></script>
+</body>
+</html>

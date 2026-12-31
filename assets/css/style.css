@@ -6,15 +6,17 @@
 /* ---------- 1. TOKENS ---------- */
 :root{
   --ink:#0a0a0b;
-  --ink-80:rgba(10,10,11,.80);
-  --ink-55:rgba(10,10,11,.55);
-  --ink-35:rgba(10,10,11,.35);
+  --ink-rgb:10,10,11;
+  --ink-80:rgba(var(--ink-rgb),.80);
+  --ink-55:rgba(var(--ink-rgb),.55);
+  --ink-35:rgba(var(--ink-rgb),.35);
   --paper:#f4f2ed;
-  --paper-70:rgba(244,242,237,.70);
-  --paper-40:rgba(244,242,237,.40);
+  --paper-rgb:244,242,237;
+  --paper-70:rgba(var(--paper-rgb),.70);
+  --paper-40:rgba(var(--paper-rgb),.40);
   --stone:#a8a29a;
-  --line:rgba(10,10,11,.14);
-  --line-inv:rgba(244,242,237,.18);
+  --line:rgba(var(--ink-rgb),.14);
+  --line-inv:rgba(var(--paper-rgb),.18);
   --accent:#ff2e17;
 
   --font-display:"Archivo","Helvetica Neue",Arial,sans-serif;
@@ -154,7 +156,7 @@ body.cursor-hide .cursor,body.cursor-hide .cursor__ring{opacity:0}
   position:absolute;left:var(--pad);right:var(--pad);bottom:28px;
   display:flex;align-items:center;justify-content:space-between;gap:20px;
 }
-.loader__track{flex:1;height:1px;background:rgba(244,242,237,.22);position:relative;overflow:hidden}
+.loader__track{flex:1;height:1px;background:rgba(var(--paper-rgb),.22);position:relative;overflow:hidden}
 .loader__fill{position:absolute;inset:0;background:var(--paper);transform:scaleX(0);transform-origin:left}
 .loader__pct{font-size:11px;letter-spacing:.2em;font-variant-numeric:tabular-nums}
 body.loaded .loader{transform:translateY(-101%);transition:transform 1s var(--ease-out) .1s}
@@ -169,7 +171,7 @@ body.loaded .loader{transform:translateY(-101%);transition:transform 1s var(--ea
   mix-blend-mode:difference;color:#fff;
 }
 .nav.is-solid{
-  mix-blend-mode:normal;background:rgba(244,242,237,.86);backdrop-filter:blur(14px) saturate(1.3);
+  mix-blend-mode:normal;background:rgba(var(--paper-rgb),.86);backdrop-filter:blur(14px) saturate(1.3);
   color:var(--ink);border-bottom-color:var(--line);
 }
 .nav.is-hidden{transform:translateY(-105%)}
@@ -240,7 +242,7 @@ body.loaded .loader{transform:translateY(-101%);transition:transform 1s var(--ea
 /* a panel cannot escape the header's difference blend, so an open
    dropdown drops the header onto its solid state */
 .nav.has-open{
-  mix-blend-mode:normal;background:rgba(244,242,237,.86);backdrop-filter:blur(14px) saturate(1.3);
+  mix-blend-mode:normal;background:rgba(var(--paper-rgb),.86);backdrop-filter:blur(14px) saturate(1.3);
   color:var(--ink);border-bottom-color:var(--line);
 }
 
@@ -286,7 +288,7 @@ body.loaded .loader{transform:translateY(-101%);transition:transform 1s var(--ea
   transform:scale(1.06);
 }
 .hero__scrim{position:absolute;inset:0;background:
-  linear-gradient(180deg,rgba(10,10,11,.55) 0%,rgba(10,10,11,.12) 34%,rgba(10,10,11,.72) 100%)}
+  linear-gradient(180deg,rgba(var(--ink-rgb),.55) 0%,rgba(var(--ink-rgb),.12) 34%,rgba(var(--ink-rgb),.72) 100%)}
 .hero__inner{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--pad);padding-bottom:clamp(26px,5vw,54px)}
 .hero__eyebrow{display:flex;gap:18px;align-items:center;margin-bottom:auto;padding-top:calc(var(--nav-h) + 4vh)}
 .hero__title{margin-bottom:clamp(16px,2.4vw,28px)}
@@ -403,7 +405,7 @@ body.loaded .loader{transform:translateY(-101%);transition:transform 1s var(--ea
 /* ---------- 16. CAMPAIGN BANNER ---------- */
 .campaign{position:relative;height:clamp(420px,86vh,900px);overflow:hidden;background:var(--ink)}
 .campaign video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.3) brightness(.8)}
-.campaign::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 25%,rgba(10,10,11,.75) 100%)}
+.campaign::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 25%,rgba(var(--ink-rgb),.75) 100%)}
 .campaign__inner{position:relative;z-index:2;height:100%;display:grid;place-items:center;text-align:center;color:var(--paper);padding:var(--pad)}
 .campaign__inner .serif{font-size:clamp(2.2rem,7vw,6.4rem);max-width:16ch;margin-inline:auto}
 .campaign__tag{position:absolute;left:var(--pad);bottom:var(--pad);z-index:2}
@@ -483,7 +485,7 @@ body.loaded .loader{transform:translateY(-101%);transition:transform 1s var(--ea
 .footer__base{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line-inv);padding-block:20px}
 
 /* ---------- 22. CART DRAWER ---------- */
-.scrim{position:fixed;inset:0;z-index:940;background:rgba(10,10,11,.55);opacity:0;pointer-events:none;transition:opacity .5s;backdrop-filter:blur(2px)}
+.scrim{position:fixed;inset:0;z-index:940;background:rgba(var(--ink-rgb),.55);opacity:0;pointer-events:none;transition:opacity .5s;backdrop-filter:blur(2px)}
 .scrim.on{opacity:1;pointer-events:auto}
 .drawer{
   position:fixed;top:0;right:0;bottom:0;z-index:950;width:min(430px,92vw);
@@ -566,7 +568,7 @@ body.loaded .loader{transform:translateY(-101%);transition:transform 1s var(--ea
 .spread img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.78)}
 /* scrim keeps the nav and caption legible over light footage */
 .spread::after{content:"";position:absolute;inset:0;background:
-  linear-gradient(180deg,rgba(10,10,11,.66) 0%,rgba(10,10,11,.28) 42%,rgba(10,10,11,.74) 100%)}
+  linear-gradient(180deg,rgba(var(--ink-rgb),.66) 0%,rgba(var(--ink-rgb),.28) 42%,rgba(var(--ink-rgb),.74) 100%)}
 .spread__cap{position:relative;z-index:2;color:var(--paper);text-align:center;padding:var(--pad)}
 .spread__cap .lead{margin-inline:auto}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:center}
@@ -703,3 +705,20 @@ body.loaded .loader{transform:translateY(-101%);transition:transform 1s var(--ea
 .player__cap .title{font-size:13.5px;font-weight:500;letter-spacing:.01em;color:var(--paper)}
 .player__cap .title em{font-family:var(--font-serif);font-style:italic;font-size:17px}
 @media(max-width:600px){.player video{aspect-ratio:4/3;object-fit:cover}}
+
+/* ---------- CMS additions ---------- */
+/* a YouTube embed in the music player */
+.player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+/* free text section — formatted text written in the CMS */
+.prose{max-width:68ch}
+.prose>*+*{margin-top:1.1em}
+.prose h2,.prose h3,.prose h4{font-family:var(--font-display);font-weight:800;font-stretch:112%;text-transform:uppercase;line-height:1;margin-top:1.8em}
+.prose h2{font-size:clamp(1.4rem,2.6vw,2.2rem)}
+.prose h3{font-size:clamp(1.1rem,1.8vw,1.5rem)}
+.prose ul{list-style:disc;padding-left:1.3em}
+.prose ol{list-style:decimal;padding-left:1.3em}
+.prose a{text-decoration:underline;text-underline-offset:3px}
+.prose blockquote{font-family:var(--font-serif);font-size:1.5em;line-height:1.15}
+.prose table{border-collapse:collapse;width:100%}
+.prose th,.prose td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+.dark .prose th,.dark .prose td{border-color:var(--line-inv)}

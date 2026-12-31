@@ -1,0 +1,12 @@
+{% assign s = include.s %}<section class="{% if s.roomy %}section{% else %}section--tight{% endif %} wrap"{% if s.anchor.size > 0 %} id="{{ s.anchor | escape }}"{% endif %}>
+  <div class="grid12">
+    <div class="intro__text" data-reveal>
+      {% if s.label.size > 0 %}<p class="label" style="margin-bottom:26px">{% include fmt.html text=s.label %}</p>{% endif %}
+      <p class="serif">{% include fmt.html text=s.heading %}</p>
+    </div>
+    <div class="intro__side" data-reveal style="--d:.12s">
+      {% if s.link.label.size > 0 %}<p class="small" style="margin-bottom:20px">{% include fmt.html text=s.text %}</p>
+      {% include btn.html b=s.link class="link-u" plain=true %}{% else %}<p class="small">{% include fmt.html text=s.text %}</p>{% endif %}
+    </div>
+  </div>
+</section>

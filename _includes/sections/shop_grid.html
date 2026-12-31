@@ -1,0 +1,22 @@
+{% assign s = include.s %}{% assign t = site.data.labels %}{% assign live = 0 %}{% for p in site.data.products %}{% unless p.hidden %}{% assign live = live | plus: 1 %}{% endunless %}{% endfor %}<section class="wrap"{% if s.anchor.size > 0 %} id="{{ s.anchor | escape }}"{% endif %}>
+  <div class="filters">
+    <div class="filters__set">
+      <button class="chip on" data-cat="all">{{ t.filter_all | escape }}</button>
+      {% for c in site.data.categories %}{% assign has = false %}{% for p in site.data.products %}{% if p.category == c.id and p.hidden != true %}{% assign has = true %}{% endif %}{% endfor %}{% if has %}<button class="chip" data-cat="{{ c.id | escape }}">{{ c.filter_label | default: c.label | escape }}</button>
+      {% endif %}{% endfor %}
+    </div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <span class="label" data-count>{{ live | prepend: "0" | slice: -2, 2 }} {{ t.pieces | escape }}</span>
+      <select class="sortsel" aria-label="Sort products">
+        <option value="">{{ t.sort_featured | escape }}</option>
+        <option value="low">{{ t.sort_low | escape }}</option>
+        <option value="high">{{ t.sort_high | escape }}</option>
+        <option value="name">{{ t.sort_name | escape }}</option>
+      </select>
+    </div>
+  </div>
+  <div class="products" data-grid></div>
+  <div style="display:flex;justify-content:center;padding-block:clamp(50px,7vw,110px)">
+    {% include btn.html b=s.button %}
+  </div>
+</section>

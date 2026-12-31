@@ -1,0 +1,6 @@
+{% assign s = include.s %}<section class="section{% if s.dark %} dark{% else %} wrap{% endif %}"{% if s.anchor.size > 0 %} id="{{ s.anchor | escape }}"{% endif %}>
+  {% if s.dark %}<div class="wrap">{% endif %}
+  {% if s.heading.size > 0 %}<h2 class="display h-l" style="margin-bottom:clamp(24px,3vw,38px)">{% include fmt.html text=s.heading accent="thin" %}</h2>{% endif %}
+  <div class="prose">{{ s.body | markdownify }}</div>
+  {% if s.dark %}</div>{% endif %}
+</section>

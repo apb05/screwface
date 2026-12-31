@@ -1,0 +1,7 @@
+{%- comment -%} Turns plain CMS text into HTML: new line = line break, *words* = accent style (include.accent: "em" or "thin"). {%- endcomment -%}
+{%- assign fmt_open = '<em>' -%}{%- assign fmt_close = '</em>' -%}
+{%- if include.accent == 'thin' -%}{%- assign fmt_open = '<span class="thin">' -%}{%- assign fmt_close = '</span>' -%}{%- endif -%}
+{%- assign fmt_parts = include.text | strip | escape | split: '*' -%}
+{%- for part in fmt_parts -%}{%- assign fmt_odd = forloop.index0 | modulo: 2 -%}
+{%- if fmt_odd == 1 -%}{{ fmt_open }}{%- endif -%}{{ part | newline_to_br }}{%- if fmt_odd == 1 -%}{{ fmt_close }}{%- endif -%}
+{%- endfor -%}

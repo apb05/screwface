@@ -1,0 +1,6 @@
+{% assign s = include.s %}<section class="wrap"{% if s.anchor.size > 0 %} id="{{ s.anchor | escape }}"{% endif %} style="padding-bottom:clamp(44px,6vw,90px)">
+  <figure class="band" data-reveal="zoom">
+    <img src="{{ s.image | escape }}" alt="{{ s.alt | escape }}" loading="eager">
+    {% if s.caption.size > 0 %}<figcaption class="band__cap label label--inv">{{ s.caption | escape }}</figcaption>{% endif %}
+  </figure>
+</section>

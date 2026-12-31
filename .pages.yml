@@ -1,0 +1,1576 @@
+# Pages CMS configuration: what can be edited at https://app.pagescms.org
+# Templates for each section type live in _includes/sections/.
+media:
+  - name: images
+    label: Photos
+    input: assets/img
+    output: assets/img
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+      - avif
+      - gif
+    rename: safe
+    maxsize: 10MB
+  - name: videos
+    label: Videos
+    input: assets/video
+    output: assets/video
+    extensions:
+      - mp4
+      - webm
+    rename: safe
+    maxsize: 20MB
+settings:
+  content:
+    merge: true
+  commit:
+    identity: user
+components:
+  link:
+    type: object
+    label: Link
+    fields:
+      - name: label
+        label: Text
+        type: string
+      - name: href
+        label: Goes to
+        type: string
+        description: A page on this site (shop.html, story.html#mindset, shop.html?cat=hoodies) or a full address (https://…).
+        pattern:
+          regex: ^((https?://|mailto:|tel:|#)\S*|[A-Za-z0-9_-]+\.html\S*)?$
+          message: Use a page like shop.html, or a full address starting with https://
+  s_hero:
+    type: object
+    label: Opening film (full screen)
+    fields:
+      - name: eyebrow_left
+        label: Top left label
+        type: string
+      - name: eyebrow_right
+        label: Top right label
+        type: string
+      - name: heading
+        label: Heading
+        type: text
+        description: New line = line break. Put *asterisks* around words for the lighter accent style.
+      - name: text
+        label: Text
+        type: text
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: button
+        label: Button
+        component: link
+      - name: link
+        label: Text link
+        component: link
+      - name: scroll_label
+        label: Scroll hint
+        type: string
+      - name: video
+        label: Background video
+        type: file
+        options:
+          media: videos
+        description: MP4, up to 20 MB, no sound needed. Leave empty to show the photo instead.
+      - name: image
+        label: Photo (shows before the video loads)
+        type: image
+        options:
+          media: images
+      - name: anchor
+        label: Link name (optional)
+        type: string
+        description: Lets menus link straight to this section. "join" on the Home page is reached with index.html#join.
+        pattern:
+          regex: ^[a-z0-9-]*$
+          message: Lowercase letters, numbers and dashes only.
+  s_page_header:
+    type: object
+    label: Page title
+    fields:
+      - name: label
+        label: Small label
+        type: string
+      - name: heading
+        label: Heading
+        type: text
+        description: New line = line break. Put *asterisks* around words for the lighter accent style.
+        required: true
+      - name: heading_size
+        label: Heading size
+        type: select
+        options:
+          values:
+            - value: large
+              label: Large
+            - value: medium
+              label: Medium
+        default: large
+      - name: text
+        label: Text
+        type: text
+      - name: anchor
+        label: Link name (optional)
+        type: string
+        description: Lets menus link straight to this section. "join" on the Home page is reached with index.html#join.
+        pattern:
+          regex: ^[a-z0-9-]*$
+          message: Lowercase letters, numbers and dashes only.
+  s_video_banner:
+    type: object
+    label: Video banner with title
+    fields:
+      - name: label
+        label: Small label
+        type: string
+      - name: heading
+        label: Heading
+        type: text
+        description: New line = line break. Put *asterisks* around words for the lighter accent style.
+      - name: text
+        label: Text
+        type: text
+      - name: video
+        label: Background video
+        type: file
+        options:
+          media: videos
+        description: MP4, up to 20 MB, no sound needed. Leave empty to show the photo instead.
+      - name: image
+        label: Photo (shows before the video loads)
+        type: image
+        options:
+          media: images
+      - name: anchor
+        label: Link name (optional)
+        type: string
+        description: Lets menus link straight to this section. "join" on the Home page is reached with index.html#join.
+        pattern:
+          regex: ^[a-z0-9-]*$
+          message: Lowercase letters, numbers and dashes only.
+  s_ticker:
+    type: object
+    label: Moving text strip
+    fields:
+      - name: items
+        label: Phrases
+        type: string
+        list: true
+        required: true
+      - name: dark
+        label: Dark background
+        type: boolean
+      - name: slow
+        label: Slow
+        type: boolean
+      - name: reverse
+        label: Move the other way
+        type: boolean
+      - name: anchor
+        label: Link name (optional)
+        type: string
+        description: Lets menus link straight to this section. "join" on the Home page is reached with index.html#join.
+        pattern:
+          regex: ^[a-z0-9-]*$
+          message: Lowercase letters, numbers and dashes only.
+  s_statement:
+    type: object
+    label: Big statement
+    fields:
+      - name: label
+        label: Small label
+        type: string
+      - name: heading
+        label: Heading
+        type: text
+        description: New line = line break. Put *asterisks* around words for the lighter accent style.
+      - name: text
+        label: Text
+        type: text
+        description: New line = line break. Put *asterisks* around words for the lighter accent style.
+      - name: closing
+        label: Closing line
+        type: text
+        description: New line = line break. Put *asterisks* around words for the lighter accent style.
+      - name: button
+        label: Button
+        component: link
+      - name: link
+        label: Text link
+        component: link
+      - name: dark
+        label: Dark background
+        type: boolean
+      - name: flush
+        label: Remove the space above
+        type: boolean
+      - name: anchor
+        label: Link name (optional)
+        type: string
+        description: Lets menus link straight to this section. "join" on the Home page is reached with index.html#join.
+        pattern:
+          regex: ^[a-z0-9-]*$
+          message: Lowercase letters, numbers and dashes only.
+  s_quote:
+    type: object
+    label: Quote
+    fields:
+      - name: heading
+        label: Heading
+        type: text
+        description: New line = line break. Put *asterisks* around words for the lighter accent style.
+      - name: label
+        label: Small label
+        type: string
+      - name: anchor
+        label: Link name (optional)
+        type: string
+        description: Lets menus link straight to this section. "join" on the Home page is reached with index.html#join.
+        pattern:
+          regex: ^[a-z0-9-]*$
+          message: Lowercase letters, numbers and dashes only.
+  s_slab:
+    type: object
+    label: Statement between lines
+    fields:
+      - name: heading
+        label: Heading
+        type: text
+        description: New line = line break. Put *asterisks* around words for the lighter accent style.
+      - name: label
+        label: Small label
+        type: string
+      - name: anchor
+        label: Link name (optional)
+        type: string
+        description: Lets menus link straight to this section. "join" on the Home page is reached with index.html#join.
+        pattern:
+          regex: ^[a-z0-9-]*$
+          message: Lowercase letters, numbers and dashes only.
+  s_intro:
+    type: object
+    label: Statement with side text
+    fields:
+      - name: label
+        label: Small label
+        type: string
+      - name: heading
+        label: Heading
+        type: text
+        description: New line = line break. Put *asterisks* around words for the lighter accent style.
+      - name: text
+        label: Text
+        type: text
+      - name: link
+        label: Text link
+        component: link
+      - name: roomy
+        label: Extra space around
+        type: boolean
+      - name: anchor
+        label: Link name (optional)
+        type: string
+        description: Lets menus link straight to this section. "join" on the Home page is reached with index.html#join.
+        pattern:
+          regex: ^[a-z0-9-]*$
+          message: Lowercase letters, numbers and dashes only.
+  s_free_text:
+    type: object
+    label: Free text (formatted)
+    fields:
+      - name: heading
+        label: Heading
+        type: text
+        description: New line = line break. Put *asterisks* around words for the lighter accent style.
+      - name: body
+        label: Text
+        type: rich-text
+        options:
+          media: images
+      - name: dark
+        label: Dark background
+        type: boolean
+      - name: anchor
+        label: Link name (optional)
+        type: string
+        description: Lets menus link straight to this section. "join" on the Home page is reached with index.html#join.
+        pattern:
+          regex: ^[a-z0-9-]*$
+          message: Lowercase letters, numbers and dashes only.
+  s_pillars:
+    type: object
+    label: Numbered columns
+    fields:
+      - name: heading
+        label: Heading
+        type: text
+        description: New line = line break. Put *asterisks* around words for the lighter accent style.
+      - name: label
+        label: Small label
+        type: string
+      - name: columns
+        label: Columns
+        type: select
+        options:
+          values:
+            - value: '4'
+              label: '4'
+            - value: '3'
+              label: '3'
+        default: '4'
+      - name: items
+        label: Columns
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {title}'
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: text
+            label: Text
+            type: text
+      - name: flush
+        label: Remove the space above
+        type: boolean
+      - name: anchor
+        label: Link name (optional)
+        type: string
+        description: Lets menus link straight to this section. "join" on the Home page is reached with index.html#join.
+        pattern:
+          regex: ^[a-z0-9-]*$
+          message: Lowercase letters, numbers and dashes only.
+  s_biglist:
+    type: object
+    label: Big numbered list
+    fields:
+      - name: heading
+        label: Heading
+        type: text
+        description: New line = line break. Put *asterisks* around words for the lighter accent style.
+      - name: label
+        label: Small label
+        type: string
+      - name: items
+        label: Lines
+        type: string
+        list: true
+      - name: text
+        label: Text
+        type: text
+      - name: button
+        label: Button
+        component: link
+      - name: link
+        label: Text link
+        component: link
+      - name: flush
+        label: Remove the space above
+        type: boolean
+      - name: anchor
+        label: Link name (optional)
+        type: string
+        description: Lets menus link straight to this section. "join" on the Home page is reached with index.html#join.
+        pattern:
+          regex: ^[a-z0-9-]*$
+          message: Lowercase letters, numbers and dashes only.
+  s_split:
+    type: object
+    label: Photo or video beside text
+    fields:
+      - name: label
+        label: Small label
+        type: string
+      - name: heading
+        label: Heading
+        type: text
+        description: New line = line break. Put *asterisks* around words for the lighter accent style.
+      - name: heading_size
+        label: Heading size
+        type: select
+        options:
+          values:
+            - value: large
+              label: Large
+            - value: medium
+              label: Medium
+        default: large
+      - name: text
+        label: Text
+        type: text
+        description: Leave a blank line to start a new paragraph.
+      - name: large_first
+        label: Large first paragraph
+        type: boolean
+      - name: facts
+        label: Facts table
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: text
+            label: Text
+            type: text
+      - name: image
+        label: Photo
+        type: image
+        options:
+          media: images
+      - name: alt
+        label: Describe the photo
+        type: string
+      - name: video
+        label: Video instead of the photo
+        type: file
+        options:
+          media: videos
+        description: MP4, up to 20 MB. The photo above shows while it loads.
+      - name: media_side
+        label: Photo side
+        type: select
+        options:
+          values:
+            - value: left
+              label: Left
+            - value: right
+              label: Right
+        default: left
+      - name: tall
+        label: Taller photo
+        type: boolean
+      - name: black_white
+        label: Black and white
+        type: boolean
+      - name: signature
+        label: Signature
+        type: string
+      - name: button
+        label: Button
+        component: link
+      - name: anchor
+        label: Link name (optional)
+        type: string
+        description: Lets menus link straight to this section. "join" on the Home page is reached with index.html#join.
+        pattern:
+          regex: ^[a-z0-9-]*$
+          message: Lowercase letters, numbers and dashes only.
+  s_film:
+    type: object
+    label: Full-width film
+    fields:
+      - name: label
+        label: Small label
+        type: string
+      - name: heading
+        label: Heading
+        type: text
+        description: New line = line break. Put *asterisks* around words for the lighter accent style.
+      - name: button
+        label: Button
+        component: link
+      - name: video
+        label: Background video
+        type: file
+        options:
+          media: videos
+        description: MP4, up to 20 MB, no sound needed. Leave empty to show the photo instead.
+      - name: image
+        label: Photo (shows before the video loads)
+        type: image
+        options:
+          media: images
+      - name: tag_left
+        label: Bottom left label
+        type: string
+      - name: tag_right
+        label: Bottom right label
+        type: string
+      - name: anchor
+        label: Link name (optional)
+        type: string
+        description: Lets menus link straight to this section. "join" on the Home page is reached with index.html#join.
+        pattern:
+          regex: ^[a-z0-9-]*$
+          message: Lowercase letters, numbers and dashes only.
+  s_music:
+    type: object
+    label: Music video player
+    fields:
+      - name: heading
+        label: Heading
+        type: text
+        description: New line = line break. Put *asterisks* around words for the lighter accent style.
+      - name: label
+        label: Small label
+        type: string
+      - name: youtube
+        label: YouTube link
+        type: string
+        description: 'Best way to change the video: paste a YouTube link. It replaces the uploaded video below.'
+        pattern:
+          regex: ^(https://(www\.|m\.|music\.)?(youtube\.com|youtu\.be)/\S+)?$
+          message: Paste a full YouTube link starting with https://
+      - name: video
+        label: Uploaded video
+        type: file
+        options:
+          media: videos
+        description: Used only when there is no YouTube link. New uploads can be up to 20 MB.
+      - name: video_small
+        label: Uploaded video, smaller copy for phones
+        type: file
+        options:
+          media: videos
+      - name: image
+        label: Photo before it plays
+        type: image
+        options:
+          media: images
+      - name: title
+        label: Video title
+        type: string
+        description: New line = line break. Put *asterisks* around words for the lighter accent style.
+      - name: note
+        label: Note (length etc.)
+        type: string
+      - name: text
+        label: Text
+        type: text
+        description: Leave a blank line to start a new paragraph.
+      - name: closing
+        label: Closing line
+        type: text
+        description: New line = line break. Put *asterisks* around words for the lighter accent style.
+      - name: flush
+        label: Remove the space above
+        type: boolean
+      - name: anchor
+        label: Link name (optional)
+        type: string
+        description: Lets menus link straight to this section. "join" on the Home page is reached with index.html#join.
+        pattern:
+          regex: ^[a-z0-9-]*$
+          message: Lowercase letters, numbers and dashes only.
+  s_photos:
+    type: object
+    label: Photo grid
+    fields:
+      - name: layout
+        label: Photos per row
+        type: select
+        options:
+          values:
+            - value: two
+              label: Two
+            - value: three
+              label: Three
+        default: two
+      - name: photos
+        label: Photos
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name} — {caption}'
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            options:
+              media: images
+            required: true
+          - name: name
+            label: Name
+            type: string
+          - name: caption
+            label: Caption
+            type: string
+          - name: alt
+            label: Describe the photo
+            type: string
+            description: For Google and visitors who cannot see it.
+      - name: anchor
+        label: Link name (optional)
+        type: string
+        description: Lets menus link straight to this section. "join" on the Home page is reached with index.html#join.
+        pattern:
+          regex: ^[a-z0-9-]*$
+          message: Lowercase letters, numbers and dashes only.
+  s_slider:
+    type: object
+    label: Photo slider
+    fields:
+      - name: heading
+        label: Heading
+        type: text
+        description: New line = line break. Put *asterisks* around words for the lighter accent style.
+      - name: label
+        label: Small label
+        type: string
+        description: '{count} becomes the number of photos.'
+      - name: photos
+        label: Photos
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name} — {caption}'
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            options:
+              media: images
+            required: true
+          - name: name
+            label: Name
+            type: string
+          - name: caption
+            label: Caption
+            type: string
+          - name: alt
+            label: Describe the photo
+            type: string
+            description: For Google and visitors who cannot see it.
+      - name: anchor
+        label: Link name (optional)
+        type: string
+        description: Lets menus link straight to this section. "join" on the Home page is reached with index.html#join.
+        pattern:
+          regex: ^[a-z0-9-]*$
+          message: Lowercase letters, numbers and dashes only.
+  s_wide_photo:
+    type: object
+    label: Wide photo
+    fields:
+      - name: image
+        label: Photo
+        type: image
+        options:
+          media: images
+        required: true
+      - name: caption
+        label: Caption
+        type: string
+      - name: alt
+        label: Describe the photo
+        type: string
+      - name: anchor
+        label: Link name (optional)
+        type: string
+        description: Lets menus link straight to this section. "join" on the Home page is reached with index.html#join.
+        pattern:
+          regex: ^[a-z0-9-]*$
+          message: Lowercase letters, numbers and dashes only.
+  s_featured:
+    type: object
+    label: Featured products
+    fields:
+      - name: heading
+        label: Heading
+        type: text
+        description: New line = line break. Put *asterisks* around words for the lighter accent style.
+      - name: label
+        label: Small label
+        type: string
+      - name: items
+        label: Products
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{caption}'
+        fields:
+          - name: product
+            label: Product
+            type: reference
+            required: true
+            options:
+              collection: products
+              value: '{id}'
+              label: '{name} — {colour}'
+              search: name,colour
+          - name: image
+            label: Photo (empty = product photo)
+            type: image
+            options:
+              media: images
+          - name: caption
+            label: Caption (empty = product name)
+            type: string
+          - name: alt
+            label: Describe the photo
+            type: string
+        description: The price comes from the product itself.
+      - name: anchor
+        label: Link name (optional)
+        type: string
+        description: Lets menus link straight to this section. "join" on the Home page is reached with index.html#join.
+        pattern:
+          regex: ^[a-z0-9-]*$
+          message: Lowercase letters, numbers and dashes only.
+  s_products:
+    type: object
+    label: Product grid
+    fields:
+      - name: heading
+        label: Heading
+        type: text
+        description: New line = line break. Put *asterisks* around words for the lighter accent style.
+      - name: label
+        label: Small label
+        type: string
+      - name: link
+        label: Text link
+        component: link
+        description: '{count} becomes the number of products.'
+      - name: limit
+        label: How many to show
+        type: number
+        description: 0 shows them all.
+      - name: button
+        label: Button
+        component: link
+      - name: anchor
+        label: Link name (optional)
+        type: string
+        description: Lets menus link straight to this section. "join" on the Home page is reached with index.html#join.
+        pattern:
+          regex: ^[a-z0-9-]*$
+          message: Lowercase letters, numbers and dashes only.
+  s_shop_grid:
+    type: object
+    label: Full shop with filters
+    fields:
+      - name: button
+        label: Button below
+        component: link
+      - name: anchor
+        label: Link name (optional)
+        type: string
+        description: Lets menus link straight to this section. "join" on the Home page is reached with index.html#join.
+        pattern:
+          regex: ^[a-z0-9-]*$
+          message: Lowercase letters, numbers and dashes only.
+  s_divider:
+    type: object
+    label: Label row
+    fields:
+      - name: left
+        label: Left label
+        type: string
+      - name: right
+        label: Right label
+        type: string
+      - name: anchor
+        label: Link name (optional)
+        type: string
+        description: Lets menus link straight to this section. "join" on the Home page is reached with index.html#join.
+        pattern:
+          regex: ^[a-z0-9-]*$
+          message: Lowercase letters, numbers and dashes only.
+  s_signup:
+    type: object
+    label: Email sign-up
+    fields:
+      - name: label
+        label: Small label
+        type: string
+      - name: heading
+        label: Heading
+        type: text
+        description: New line = line break. Put *asterisks* around words for the lighter accent style.
+      - name: text
+        label: Text
+        type: text
+      - name: placeholder
+        label: Hint inside the box
+        type: string
+      - name: button_label
+        label: Button
+        type: string
+      - name: note
+        label: Small print
+        type: string
+      - name: success
+        label: Thank-you message
+        type: string
+      - name: flush
+        label: Remove the space above
+        type: boolean
+      - name: anchor
+        label: Link name (optional)
+        type: string
+        description: Lets menus link straight to this section. "join" on the Home page is reached with index.html#join.
+        pattern:
+          regex: ^[a-z0-9-]*$
+          message: Lowercase letters, numbers and dashes only.
+  sections:
+    type: block
+    label: Sections
+    description: Drag to reorder. Add, duplicate or delete sections freely.
+    list: true
+    blockKey: type
+    blocks:
+      - name: hero
+        label: Opening film (full screen)
+        component: s_hero
+      - name: page_header
+        label: Page title
+        component: s_page_header
+      - name: video_banner
+        label: Video banner with title
+        component: s_video_banner
+      - name: ticker
+        label: Moving text strip
+        component: s_ticker
+      - name: statement
+        label: Big statement
+        component: s_statement
+      - name: quote
+        label: Quote
+        component: s_quote
+      - name: slab
+        label: Statement between lines
+        component: s_slab
+      - name: intro
+        label: Statement with side text
+        component: s_intro
+      - name: free_text
+        label: Free text (formatted)
+        component: s_free_text
+      - name: pillars
+        label: Numbered columns
+        component: s_pillars
+      - name: biglist
+        label: Big numbered list
+        component: s_biglist
+      - name: split
+        label: Photo or video beside text
+        component: s_split
+      - name: film
+        label: Full-width film
+        component: s_film
+      - name: music
+        label: Music video player
+        component: s_music
+      - name: photos
+        label: Photo grid
+        component: s_photos
+      - name: slider
+        label: Photo slider
+        component: s_slider
+      - name: wide_photo
+        label: Wide photo
+        component: s_wide_photo
+      - name: featured
+        label: Featured products
+        component: s_featured
+      - name: products
+        label: Product grid
+        component: s_products
+      - name: shop_grid
+        label: Full shop with filters
+        component: s_shop_grid
+      - name: divider
+        label: Label row
+        component: s_divider
+      - name: signup
+        label: Email sign-up
+        component: s_signup
+content:
+  - name: shop_group
+    label: Shop
+    type: group
+    items:
+      - name: products
+        label: Products
+        type: file
+        path: _data/products.json
+        icon: ShoppingBag01
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name} — {colour}'
+        operations:
+          create: false
+          delete: false
+          rename: false
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: colour
+            label: Colour
+            type: string
+            required: true
+          - name: price
+            label: Price
+            type: number
+            required: true
+          - name: category
+            label: Category
+            type: reference
+            required: true
+            options:
+              collection: categories
+              value: '{id}'
+              label: '{label}'
+              search: label
+          - name: photos
+            label: Photos
+            type: image
+            required: true
+            description: First = shop photo. Second = photo on hover. All of them show on the product page (front, back, left, right works best). Portrait 4:5.
+            options:
+              media: images
+              multiple: true
+          - name: note
+            label: Description
+            type: text
+          - name: print
+            label: Print text
+            type: string
+          - name: flag
+            label: Badge
+            type: string
+            description: Small tag on the photo, like New or Set. Leave empty for none.
+          - name: swatches
+            label: Colour dots
+            type: color
+            list: true
+          - name: sold_out
+            label: Sold out
+            type: boolean
+          - name: hidden
+            label: Hide from the site
+            type: boolean
+          - name: sizes
+            label: Sizes for this product only
+            type: string
+            list: true
+            description: Leave empty to use the normal sizes from Settings.
+          - name: sold_out_sizes
+            label: Sizes that are sold out
+            type: string
+            list: true
+            description: Type them exactly like the sizes, e.g. XL.
+          - name: wide_photo
+            label: Extra wide photo (optional)
+            type: image
+            options:
+              media: images
+          - name: wide_photo_caption
+            label: Wide photo caption
+            type: string
+          - name: id
+            label: Web name
+            type: string
+            required: true
+            description: 'Used in the product link. Must be different for every product (change it when you duplicate one), and best left alone afterwards. Example: sfp-navy'
+            pattern:
+              regex: ^[a-z0-9-]+$
+              message: Lowercase letters, numbers and dashes only.
+      - name: categories
+        label: Categories
+        type: file
+        path: _data/categories.json
+        icon: Tag01
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{label}'
+        operations:
+          create: false
+          delete: false
+          rename: false
+        fields:
+          - name: label
+            label: Name
+            type: string
+            required: true
+          - name: filter_label
+            label: Text on the shop filter button
+            type: string
+          - name: id
+            label: Web name
+            type: string
+            required: true
+            description: 'Used in links: shop.html?cat=hoodies. Best left alone once products use it.'
+            pattern:
+              regex: ^[a-z0-9-]+$
+              message: Lowercase letters, numbers and dashes only.
+      - name: product_page
+        label: Product page text
+        type: file
+        path: _pages/product.md
+        icon: File01
+        operations:
+          create: false
+          delete: false
+          rename: false
+        fields:
+          - name: title
+            label: Page title (browser tab and Google)
+            type: string
+            required: true
+          - name: description
+            label: Google description
+            type: text
+          - name: breadcrumb
+            label: Back link text
+            type: string
+          - name: colour_label
+            label: Word for colour
+            type: string
+          - name: print_label
+            label: Word for print
+            type: string
+          - name: size_label
+            label: Word for size
+            type: string
+          - name: size_guide
+            label: Size guide link
+            component: link
+          - name: bundle_note
+            label: Bundle note
+            type: string
+          - name: shipping_note
+            label: Note under the button
+            type: string
+          - name: accordions
+            label: Fold-out info
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: text
+                label: Text
+                type: text
+                description: Leave a blank line to start a new paragraph.
+          - name: related_heading
+            label: Heading above other products
+            type: text
+          - name: related_link
+            label: Link beside it
+            component: link
+  - name: pages_group
+    label: Pages
+    type: group
+    items:
+      - name: home
+        label: Home
+        type: file
+        path: _pages/index.md
+        icon: Home01
+        operations:
+          create: false
+          delete: false
+          rename: false
+        fields:
+          - name: title
+            label: Page title (browser tab and Google)
+            type: string
+            required: true
+          - name: description
+            label: Google description
+            type: text
+          - name: show_loader
+            label: Show the intro loading screen
+            type: boolean
+          - name: sections
+            label: Sections
+            component: sections
+      - name: shop
+        label: Shop
+        type: file
+        path: _pages/shop.md
+        icon: Store01
+        operations:
+          create: false
+          delete: false
+          rename: false
+        fields:
+          - name: title
+            label: Page title (browser tab and Google)
+            type: string
+            required: true
+          - name: description
+            label: Google description
+            type: text
+          - name: show_loader
+            label: Show the intro loading screen
+            type: boolean
+          - name: sections
+            label: Sections
+            component: sections
+      - name: lookbook
+        label: Lookbook
+        type: file
+        path: _pages/lookbook.md
+        icon: Image01
+        operations:
+          create: false
+          delete: false
+          rename: false
+        fields:
+          - name: title
+            label: Page title (browser tab and Google)
+            type: string
+            required: true
+          - name: description
+            label: Google description
+            type: text
+          - name: show_loader
+            label: Show the intro loading screen
+            type: boolean
+          - name: sections
+            label: Sections
+            component: sections
+      - name: story
+        label: Our Story
+        type: file
+        path: _pages/story.md
+        icon: BookOpen01
+        operations:
+          create: false
+          delete: false
+          rename: false
+        fields:
+          - name: title
+            label: Page title (browser tab and Google)
+            type: string
+            required: true
+          - name: description
+            label: Google description
+            type: text
+          - name: show_loader
+            label: Show the intro loading screen
+            type: boolean
+          - name: sections
+            label: Sections
+            component: sections
+      - name: extra_pages
+        label: Extra pages
+        type: collection
+        path: _extra
+        icon: FileAdd
+        filename: '{primary}.md'
+        operations:
+          rename: false
+        create:
+          label: New page
+        view:
+          fields:
+            - title
+          primary: title
+        fields:
+          - name: title
+            label: Page title (browser tab and Google)
+            type: string
+            required: true
+          - name: description
+            label: Google description
+            type: text
+          - name: show_loader
+            label: Show the intro loading screen
+            type: boolean
+          - name: sections
+            label: Sections
+            component: sections
+  - name: navigation
+    label: Menus
+    type: file
+    path: _data/navigation.json
+    icon: Menu01
+    operations:
+      create: false
+      delete: false
+      rename: false
+    fields:
+      - name: primary
+        label: Top menu
+        type: object
+        description: An item that links to a category (shop.html?cat=…) hides itself while that category has no products.
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{label}'
+        fields:
+          - name: label
+            label: Text
+            type: string
+          - name: href
+            label: Goes to
+            type: string
+            description: A page on this site (shop.html, story.html#mindset, shop.html?cat=hoodies) or a full address (https://…).
+            pattern:
+              regex: ^((https?://|mailto:|tel:|#)\S*|[A-Za-z0-9_-]+\.html\S*)?$
+              message: Use a page like shop.html, or a full address starting with https://
+          - name: children
+            label: Dropdown items
+            component: link
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{label}'
+            description: Needs at least two to become a dropdown.
+      - name: active_drop
+        label: Current drop (end of the menu)
+        component: link
+        description: Leave empty to hide. Give collections proper names (The First Cut), not dates or seasons.
+      - name: footer
+        label: Footer menus
+        type: object
+        fields:
+          - name: shop
+            label: Shop column
+            component: link
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{label}'
+          - name: info
+            label: Info column
+            component: link
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{label}'
+          - name: follow
+            label: Follow column
+            component: link
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{label}'
+  - name: site
+    label: Settings
+    type: file
+    path: _data/site.json
+    icon: Settings01
+    operations:
+      create: false
+      delete: false
+      rename: false
+    fields:
+      - name: brand_name
+        label: Brand name
+        type: string
+        required: true
+      - name: brand_short
+        label: Short name
+        type: string
+      - name: location
+        label: Location
+        type: string
+      - name: logo
+        label: Logo symbol
+        type: image
+        options:
+          media: images
+        description: PNG with a transparent background. Only its shape is used.
+      - name: favicon
+        label: Browser tab icon (optional)
+        type: image
+        options:
+          media: images
+      - name: colour_dark
+        label: Dark colour
+        type: color
+        required: true
+      - name: colour_light
+        label: Light colour
+        type: color
+        required: true
+      - name: colour_accent
+        label: Accent colour
+        type: color
+        required: true
+      - name: font_heading
+        label: Heading font
+        type: select
+        required: true
+        options:
+          values:
+            - Archivo
+            - Inter Tight
+            - Instrument Serif
+            - Anton
+            - Bebas Neue
+            - Oswald
+            - Montserrat
+            - Space Grotesk
+            - Inter
+            - DM Sans
+            - Work Sans
+            - Playfair Display
+            - Cormorant Garamond
+            - DM Serif Display
+      - name: font_body
+        label: Text font
+        type: select
+        required: true
+        options:
+          values:
+            - Archivo
+            - Inter Tight
+            - Instrument Serif
+            - Anton
+            - Bebas Neue
+            - Oswald
+            - Montserrat
+            - Space Grotesk
+            - Inter
+            - DM Sans
+            - Work Sans
+            - Playfair Display
+            - Cormorant Garamond
+            - DM Serif Display
+      - name: font_accent
+        label: Accent font
+        type: select
+        required: true
+        options:
+          values:
+            - Archivo
+            - Inter Tight
+            - Instrument Serif
+            - Anton
+            - Bebas Neue
+            - Oswald
+            - Montserrat
+            - Space Grotesk
+            - Inter
+            - DM Sans
+            - Work Sans
+            - Playfair Display
+            - Cormorant Garamond
+            - DM Serif Display
+      - name: currency_symbol
+        label: Currency symbol
+        type: string
+        required: true
+      - name: currency_code
+        label: Currency code
+        type: string
+      - name: sizes
+        label: Normal sizes
+        type: string
+        list: true
+        required: true
+      - name: bundle
+        label: Bundle deal
+        type: object
+        description: The bag works this out by itself. Prices written in page text need changing on those pages.
+        fields:
+          - name: category
+            label: Applies to
+            type: reference
+            options:
+              collection: categories
+              value: '{id}'
+              label: '{label}'
+              search: label
+          - name: tiers
+            label: Deals
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{quantity} for {total}'
+            fields:
+              - name: quantity
+                label: How many
+                type: number
+                required: true
+              - name: total
+                label: Price for all of them
+                type: number
+                required: true
+      - name: checkout_link
+        label: Checkout link
+        type: string
+        description: Where the Checkout button goes. Empty = the button does nothing.
+        pattern:
+          regex: ^(https://\S+)?$
+          message: Paste a full address starting with https://
+      - name: signup_link
+        label: Email sign-up link
+        type: string
+        description: Form address from a form service (Formspree has a free plan). Until this is filled in, sign-ups are NOT saved anywhere.
+        pattern:
+          regex: ^(https://\S+)?$
+          message: Paste a full address starting with https://
+      - name: loader_words
+        label: Loading screen words
+        type: string
+        list: true
+      - name: loader_note
+        label: Loading screen note
+        type: string
+      - name: footer
+        label: Footer
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: text
+            label: Text
+            type: text
+          - name: address
+            label: Address
+            type: text
+          - name: shop_heading
+            label: Shop column title
+            type: string
+          - name: info_heading
+            label: Info column title
+            type: string
+          - name: follow_heading
+            label: Follow column title
+            type: string
+          - name: big_word
+            label: Giant word
+            type: string
+          - name: tagline
+            label: Tagline
+            type: string
+          - name: legal
+            label: Bottom links
+            component: link
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{label}'
+            description: Leave "Goes to" empty for plain text.
+  - name: labels
+    label: Buttons and small text
+    type: file
+    path: _data/labels.json
+    icon: Text
+    operations:
+      create: false
+      delete: false
+      rename: false
+    fields:
+      - name: search
+        label: 'Menu bar: search link'
+        type: string
+      - name: bag
+        label: 'Menu bar: bag button'
+        type: string
+      - name: close
+        label: Close button (menu and bag)
+        type: string
+      - name: bag_title
+        label: 'Bag: title'
+        type: string
+      - name: bag_subtotal
+        label: 'Bag: subtotal line'
+        type: string
+      - name: bag_discount
+        label: 'Bag: discount line'
+        type: string
+      - name: bag_total
+        label: 'Bag: total line'
+        type: string
+      - name: bag_shipping
+        label: 'Bag: shipping line'
+        type: string
+      - name: bag_shipping_note
+        label: 'Bag: shipping note'
+        type: string
+      - name: checkout
+        label: 'Bag: checkout button'
+        type: string
+      - name: remove
+        label: 'Bag: remove link'
+        type: string
+      - name: empty_title
+        label: 'Empty bag: title'
+        type: string
+      - name: empty_text
+        label: 'Empty bag: text'
+        type: string
+      - name: empty_button
+        label: 'Empty bag: button'
+        type: string
+      - name: nudge_empty
+        label: 'Bundle tip: empty bag'
+        type: string
+        description: 'Keep {price}: it fills in by itself.'
+      - name: nudge_one
+        label: 'Bundle tip: one away from a deal'
+        type: string
+        description: 'Keep {quantity} and {price}: they fill in by themselves.'
+      - name: nudge_many
+        label: 'Bundle tip: several away from a deal'
+        type: string
+        description: 'Keep {more}, {quantity} and {price}: they fill in by themselves.'
+      - name: nudge_best
+        label: 'Bundle tip: best deal reached'
+        type: string
+      - name: quick_add
+        label: 'Product card: quick add button'
+        type: string
+      - name: add_to_bag
+        label: 'Product page: add button'
+        type: string
+      - name: added
+        label: Message after adding
+        type: string
+        description: 'Keep {name}: it becomes the product name.'
+      - name: pick_size
+        label: Message when no size is picked
+        type: string
+      - name: size
+        label: Word before the size in the bag
+        type: string
+      - name: sold_out
+        label: Sold out badge and button
+        type: string
+      - name: pieces
+        label: 'Shop: word after the piece count'
+        type: string
+      - name: filter_all
+        label: 'Shop: "All" filter'
+        type: string
+      - name: sort_featured
+        label: 'Shop: sort option, featured'
+        type: string
+      - name: sort_low
+        label: 'Shop: sort option, cheapest first'
+        type: string
+      - name: sort_high
+        label: 'Shop: sort option, dearest first'
+        type: string
+      - name: sort_name
+        label: 'Shop: sort option, by name'
+        type: string
+      - name: signup_error
+        label: 'Sign-up: error message'
+        type: string

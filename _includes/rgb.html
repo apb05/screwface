@@ -1,0 +1,9 @@
+{%- comment -%} "#0a0a0b" -> "10,10,11" {%- endcomment -%}
+{%- assign rgb_hex = include.hex | remove: '#' | downcase -%}
+{%- assign rgb_digits = '0123456789abcdef' -%}
+{%- for i in (0..2) -%}
+{%- assign a = i | times: 2 -%}{%- assign b = a | plus: 1 -%}
+{%- assign ca = rgb_hex | slice: a, 1 -%}{%- assign cb = rgb_hex | slice: b, 1 -%}
+{%- assign va = rgb_digits | split: ca | first | size -%}{%- assign vb = rgb_digits | split: cb | first | size -%}
+{{ va | times: 16 | plus: vb }}{%- unless forloop.last -%},{%- endunless -%}
+{%- endfor -%}
