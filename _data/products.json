@@ -181,7 +181,7 @@
       "#1F2A44"
     ],
     "sold_out": false,
-    "hidden": false,
+    "hidden": true,
     "wide_photo": "assets/img/poe-navy-wide.jpg",
     "wide_photo_caption": "Product Of My Environment, in navy.",
     "id": "sfp-navy"
