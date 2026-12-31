@@ -17,5 +17,5 @@ sections:
       - title: Rates
         text: Rates and delivery windows are calculated at checkout.
       - title: Returns
-        text: Returns accepted unworn — reach out and we will sort it.
+        text: Returns accepted unworn — email dasfpway@gmail.com and we will sort it.
 ---
