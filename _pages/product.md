@@ -7,7 +7,7 @@ print_label: Print
 size_label: Size
 size_guide:
   label: Size guide
-  href: ''
+  href: size-guide.html
 bundle_note: Two hoodies $70 · three $100 · four $125 — applied automatically at the bag.
 shipping_note: Ships from Toronto · Message us for measurements
 accordions:

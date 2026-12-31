@@ -212,6 +212,15 @@ body.loaded .loader{transform:translateY(-101%);transition:transform 1s var(--ea
   .nav__inner{grid-template-columns:1fr auto}
   .brand{grid-column:1}
   .nav__utils{grid-column:2}
+  .burger{flex:none}
+  .nav__utils button{white-space:nowrap}
+}
+/* phones: the name shrinks with the screen so Bag and the menu button always fit */
+@media (max-width:480px){
+  .nav__inner{gap:10px}
+  .brand{font-size:clamp(8px,calc((100vw - 190px) * .064),15px)}
+  .brand sup{display:none}
+  .nav__utils button{letter-spacing:.1em}
 }
 
 /* The drop slot inherits .nav__links a wholesale — same size, same
@@ -458,6 +467,7 @@ body.loaded .loader{transform:translateY(-101%);transition:transform 1s var(--ea
 /* ---------- 20. NEWSLETTER ---------- */
 .join{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,80px);align-items:end}
 @media(max-width:900px){.join{grid-template-columns:1fr}}
+.join>*,.field input{min-width:0}
 .field{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line-inv);padding-bottom:12px}
 .field input{flex:1;font-size:clamp(1rem,2vw,1.4rem);color:var(--paper);letter-spacing:.01em}
 .field input::placeholder{color:var(--paper-40)}
